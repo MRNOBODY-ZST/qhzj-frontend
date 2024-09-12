@@ -55,8 +55,8 @@
                             :href="item.href"
                             :class="[
                               item.current
-                                ? 'bg-gray-50 text-indigo-600'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                                ? 'bg-gray-50 text-blue-600'
+                                : 'text-gray-700 hover:bg-gray-50 hover:text-blue-600',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             ]"
                           >
@@ -64,8 +64,8 @@
                               :is="item.icon"
                               :class="[
                                 item.current
-                                  ? 'text-indigo-600'
-                                  : 'text-gray-400 group-hover:text-indigo-600',
+                                  ? 'text-blue-600'
+                                  : 'text-gray-400 group-hover:text-blue-600',
                                 'h-6 w-6 shrink-0'
                               ]"
                               aria-hidden="true"
@@ -76,23 +76,23 @@
                       </ul>
                     </li>
                     <li>
-                      <div class="text-xs font-semibold leading-6 text-gray-400">Your teams</div>
+                      <div class="text-xs font-semibold leading-6 text-gray-400">我的小组</div>
                       <ul role="list" class="-mx-2 mt-2 space-y-1">
                         <li v-for="team in teams" :key="team.name">
                           <a
                             :href="team.href"
                             :class="[
                               team.current
-                                ? 'bg-gray-50 text-indigo-600'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                                ? 'bg-gray-50 text-blue-600'
+                                : 'text-gray-700 hover:bg-gray-50 hover:text-blue-600',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             ]"
                           >
                             <span
                               :class="[
                                 team.current
-                                  ? 'border-indigo-600 text-indigo-600'
-                                  : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-indigo-600',
+                                  ? 'border-blue-600 text-blue-600'
+                                  : 'border-gray-200 text-gray-400 group-hover:border-blue-600 group-hover:text-blue-600',
                                 'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border bg-white text-[0.625rem] font-medium'
                               ]"
                               >{{ team.initial }}</span
@@ -105,10 +105,10 @@
                     <li class="mt-auto">
                       <a
                         href="#"
-                        class="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-indigo-600"
+                        class="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-blue-600"
                       >
                         <Cog6ToothIcon
-                          class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-indigo-600"
+                          class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-blue-600"
                           aria-hidden="true"
                         />
                         设置
@@ -141,17 +141,15 @@
                     :href="item.href"
                     :class="[
                       item.current
-                        ? 'bg-gray-50 text-indigo-600'
-                        : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                        ? 'bg-gray-50 text-blue-600'
+                        : 'text-gray-700 hover:bg-gray-50 hover:text-blue-600',
                       'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                     ]"
                   >
                     <component
                       :is="item.icon"
                       :class="[
-                        item.current
-                          ? 'text-indigo-600'
-                          : 'text-gray-400 group-hover:text-indigo-600',
+                        item.current ? 'text-blue-600' : 'text-gray-400 group-hover:text-blue-600',
                         'h-6 w-6 shrink-0'
                       ]"
                       aria-hidden="true"
@@ -162,23 +160,23 @@
               </ul>
             </li>
             <li>
-              <div class="text-xs font-semibold leading-6 text-gray-400">Your teams</div>
+              <div class="text-xs font-semibold leading-6 text-gray-400">我的小组</div>
               <ul role="list" class="-mx-2 mt-2 space-y-1">
                 <li v-for="team in teams" :key="team.name">
                   <a
                     :href="team.href"
                     :class="[
                       team.current
-                        ? 'bg-gray-50 text-indigo-600'
-                        : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                        ? 'bg-gray-50 text-blue-600'
+                        : 'text-gray-700 hover:bg-gray-50 hover:text-blue-600',
                       'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                     ]"
                   >
                     <span
                       :class="[
                         team.current
-                          ? 'border-indigo-600 text-indigo-600'
-                          : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-indigo-600',
+                          ? 'border-blue-600 text-blue-600'
+                          : 'border-gray-200 text-gray-400 group-hover:border-blue-600 group-hover:text-blue-600',
                         'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border bg-white text-[0.625rem] font-medium'
                       ]"
                       >{{ team.initial }}</span
@@ -191,10 +189,10 @@
             <li class="mt-auto">
               <a
                 href="#"
-                class="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-indigo-600"
+                class="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-blue-600"
               >
                 <Cog6ToothIcon
-                  class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-indigo-600"
+                  class="h-6 w-6 shrink-0 text-gray-400 group-hover:text-blue-600"
                   aria-hidden="true"
                 />
                 设置
@@ -289,7 +287,7 @@
 
       <main class="py-10">
         <div class="px-4 sm:px-6 lg:px-8">
-          <!-- Your content -->
+          <slot></slot>
         </div>
       </main>
     </div>

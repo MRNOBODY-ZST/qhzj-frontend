@@ -69,4 +69,6 @@
 <script setup lang="ts">
 import '@/assets/css/main.css'
 import smuLogo from '@/assets/icons/smulogo.svg'
+import piana from 'pinia'
+import axios from 'axios'
 </script>
