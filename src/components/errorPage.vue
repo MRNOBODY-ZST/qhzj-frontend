@@ -17,7 +17,7 @@
           :to="{ name: 'login' }"
           class="text-sm font-semibold text-gray-900"
           aria-hidden="true"
-          >登录<span>&rarr;</span></RouterLink
+          >登录 <span>&rarr;</span></RouterLink
         >
       </div>
     </div>
