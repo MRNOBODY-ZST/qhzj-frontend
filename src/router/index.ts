@@ -5,12 +5,17 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     name: 'index',
-    component: () => import('@/App.vue')
+    component: () => import('@/components/indexPage.vue')
   },
   {
     path: '/login',
     name: 'login',
     component: () => import('@/components/loginPage.vue')
+  },
+  {
+    path: '/error',
+    name: 'error',
+    component: () => import('@/components/errorPage.vue')
   }
 ]
 
