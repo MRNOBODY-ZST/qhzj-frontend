@@ -30,7 +30,7 @@
               >密码</label
             >
             <div class="text-sm">
-              <a href="#" class="font-semibold text-blue-600 hover:text-blue-500">忘记密码?点我!</a>
+              <a href="#" class="font-semibold text-blue-600 hover:text-blue-500">忘记密码</a>
             </div>
           </div>
           <div class="mt-2">

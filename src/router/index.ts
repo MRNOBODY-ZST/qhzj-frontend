@@ -18,19 +18,15 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/components/errorPage.vue')
   },
   {
-    path: '/template',
-    name: 'template',
-    component: () => import('@/components/templatePage.vue')
-  },
-  {
     path: '/home',
     name: 'home',
     component: () => import('@/components/homePage.vue')
   },
+
   {
-    path: '/dashboard',
-    name: 'dashboard',
-    component: () => import('@/components/dashBoardPage.vue')
+    path: '/course',
+    name: 'course',
+    component: () => import('@/components/coursePage.vue')
   }
 ]
 
