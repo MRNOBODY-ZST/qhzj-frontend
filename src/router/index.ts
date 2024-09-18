@@ -22,11 +22,25 @@ const routes: Array<RouteRecordRaw> = [
     name: 'home',
     component: () => import('@/components/homePage.vue')
   },
-
   {
     path: '/course',
     name: 'course',
     component: () => import('@/components/coursePage.vue')
+  },
+  {
+    path: '/course/:courseId',
+    name: 'courseDetail',
+    component: () => import('@/components/courseDetailPage.vue')
+  },
+  {
+    path: '/course/chapter/:courseId',
+    name: 'courseChapter',
+    component: () => import('@/components/courseChapterPage.vue')
+  },
+  {
+    path: '/course/knowledgegraph/:courseId',
+    name: 'courseKnowledgeGraph',
+    component: () => import('@/components/courseKnowledgeGraphPage.vue')
   }
 ]
 
