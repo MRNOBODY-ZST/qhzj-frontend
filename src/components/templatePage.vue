@@ -295,7 +295,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import {
   Dialog,
   DialogPanel,
@@ -311,31 +310,32 @@ import {
   Bars3Icon,
   BellIcon,
   CalendarIcon,
-  ChartPieIcon,
   Cog6ToothIcon,
   PencilSquareIcon,
-  DocumentDuplicateIcon,
-  FolderIcon,
   HomeIcon,
-  UsersIcon,
   XMarkIcon,
   CloudArrowDownIcon,
   TableCellsIcon
 } from '@heroicons/vue/24/outline'
 import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid'
 import smuLogo from '@/assets/icons/smulogo.svg'
+import {ref, watch} from 'vue'
+import { useRoute } from 'vue-router'
 
 var avata = smuLogo
 var username: string = '用户名'
 
-const navigation = [
-  { name: '主页', href: '#', icon: HomeIcon, current: true },
-  { name: '课程', href: '#', icon: TableCellsIcon, current: false },
-  { name: '作业', href: '#', icon: PencilSquareIcon, current: false },
-  { name: '考试', href: '#', icon: BookOpenIcon, current: false },
-  { name: '日历', href: '#', icon: CalendarIcon, current: false },
-  { name: '云盘', href: '#', icon: CloudArrowDownIcon, current: false }
-]
+const route = useRoute()
+
+const navigation = ref([
+  { name: '主页', href: '/home', icon: HomeIcon, current: true },
+  { name: '课程', href: '/course', icon: TableCellsIcon, current: false },
+  { name: '作业', href: '/homework', icon: PencilSquareIcon, current: false },
+  { name: '考试', href: '/exam', icon: BookOpenIcon, current: false },
+  { name: '日历', href: '/calendar', icon: CalendarIcon, current: false },
+  { name: '云盘', href: '/clouddisk', icon: CloudArrowDownIcon, current: false }
+])
+
 const teams = [
   { id: 1, name: '物理学习小组', href: '#', initial: '物', current: false },
   { id: 2, name: '认知科学导论汇报小组', href: '#', initial: '认', current: false },
@@ -347,4 +347,12 @@ const userNavigation = [
 ]
 
 const sidebarOpen = ref(false)
+
+const updateCurrentPage = () => {
+  navigation.value.forEach(item => {
+    item.current = route.path.split('/')[1] === item.href.split('/')[1]
+  })
+}
+
+watch(() => route.path, updateCurrentPage, { immediate: true })
 </script>

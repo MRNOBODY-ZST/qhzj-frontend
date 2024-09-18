@@ -19,7 +19,7 @@
         </div>
         <div class="mt-1 flex items-center gap-x-2 text-xs leading-5 text-gray-500">
           <p class="whitespace-nowrap">
-            Due on <time :datetime="project.dueDateTime">{{ project.dueDate }}</time>
+            结束于 <time :datetime="project.dueDateTime">{{ project.dueDate }}</time>
           </p>
           <svg viewBox="0 0 2 2" class="h-0.5 w-0.5 fill-current">
             <circle cx="1" cy="1" r="1" />
@@ -29,141 +29,47 @@
       </div>
       <div class="flex flex-none items-center gap-x-4">
         <a
+          v-for="button in buttons"
           :href="project.href"
           class="hidden rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:block"
-          >查看<span class="sr-only">, {{ project.name }}</span></a
+          >{{ button.name }}<span class="sr-only">, {{ button.name }}</span></a
         >
-        <a
-          :href="project.href"
-          class="hidden rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:block"
-          >提交<span class="sr-only">, {{ project.name }}</span></a
-        >
-        <!-- <Menu as="div" class="relative flex-none">
-          <MenuButton class="-m-2.5 block p-2.5 text-gray-500 hover:text-gray-900">
-            <span class="sr-only">选项</span>
-            <EllipsisVerticalIcon class="h-5 w-5" aria-hidden="true" />
-          </MenuButton>
-          <transition
-            enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95"
-          >
-            <MenuItems
-              class="absolute right-0 z-10 mt-2 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
-            >
-              <MenuItem v-slot="{ active }">
-                <a
-                  href="#"
-                  :class="[
-                    active ? 'bg-gray-50' : '',
-                    'block px-3 py-1 text-sm leading-6 text-gray-900'
-                  ]"
-                  >提交<span class="sr-only">, {{ project.name }}</span></a
-                >
-              </MenuItem>
-              <MenuItem v-slot="{ active }">
-                <a
-                  href="#"
-                  :class="[
-                    active ? 'bg-gray-50' : '',
-                    'block px-3 py-1 text-sm leading-6 text-gray-900'
-                  ]"
-                  >Move<span class="sr-only">, {{ project.name }}</span></a
-                >
-              </MenuItem>
-              <MenuItem v-slot="{ active }">
-                <a
-                  href="#"
-                  :class="[
-                    active ? 'bg-gray-50' : '',
-                    'block px-3 py-1 text-sm leading-6 text-gray-900'
-                  ]"
-                  >Delete<span class="sr-only">, {{ project.name }}</span></a
-                >
-              </MenuItem>
-            </MenuItems>
-          </transition>
-        </Menu> -->
       </div>
     </li>
   </ul>
 </template>
 
-<script setup>
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
-import { EllipsisVerticalIcon } from '@heroicons/vue/20/solid'
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type Status = '完成' | '未完成' | '暂缓'
+
+interface Project {
+  id: number
+  name: string
+  href: string
+  status: Status
+  createdBy: string
+  dueDate: string
+  dueDateTime: string
+}
+
+interface Button {
+  name: string
+  href: string
+}
+
+interface Props {
+  projects: Project[]
+  buttons: Button[]
+}
+
+const props = defineProps<Props>()
 
 const statuses = {
   完成: 'text-green-700 bg-green-50 ring-green-600/20',
   未完成: 'text-gray-600 bg-gray-50 ring-gray-500/10',
   暂缓: 'text-yellow-800 bg-yellow-50 ring-yellow-600/20'
 }
-const projects = [
-  {
-    id: 1,
-    name: 'C++程序设计概述',
-    href: '#',
-    status: '完成',
-    createdBy: '徐艳丽',
-    dueDate: 'March 17, 2023',
-    dueDateTime: '2023-03-17T00:00Z'
-  },
-  {
-    id: 2,
-    name: 'C++的基础知识',
-    href: '#',
-    status: '未完成',
-    createdBy: '徐艳丽',
-    dueDate: 'May 5, 2023',
-    dueDateTime: '2023-05-05T00:00Z'
-  },
-  {
-    id: 3,
-    name: '顺序结构程序设计',
-    href: '#',
-    status: '未完成',
-    createdBy: '徐艳丽',
-    dueDate: 'May 25, 2023',
-    dueDateTime: '2023-05-25T00:00Z'
-  },
-  {
-    id: 4,
-    name: '选择结构程序设计',
-    href: '#',
-    status: '未完成',
-    createdBy: '徐艳丽',
-    dueDate: 'June 7, 2023',
-    dueDateTime: '2023-06-07T00:00Z'
-  },
-  {
-    id: 5,
-    name: '循环结构程序设计',
-    href: '#',
-    status: '未完成',
-    createdBy: '徐艳丽',
-    dueDate: 'June 10, 2023',
-    dueDateTime: '2023-06-10T00:00Z'
-  },
-  {
-    id: 6,
-    name: '数组',
-    href: '#',
-    status: '未完成',
-    createdBy: '徐艳丽',
-    dueDate: 'June 10, 2023',
-    dueDateTime: '2023-06-10T00:00Z'
-  },
-  {
-    id: 7,
-    name: '函数',
-    href: '#',
-    status: '暂缓',
-    createdBy: '徐艳丽',
-    dueDate: 'June 10, 2023',
-    dueDateTime: '2023-06-10T00:00Z'
-  }
-]
+
 </script>
