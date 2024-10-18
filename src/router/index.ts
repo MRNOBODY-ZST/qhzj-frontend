@@ -51,6 +51,10 @@ const routes: Array<RouteRecordRaw> = [
     path: '/exam',
     name: 'exam',
     component: () => import('@/components/examPage.vue')
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/error',
   }
 ]
 
