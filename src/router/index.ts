@@ -23,6 +23,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/components/homePage.vue')
   },
   {
+    path: '/week',
+    name: 'week',
+    component: () => import('@/components/weekViewPage.vue')
+  },
+  {
     path: '/course',
     name: 'course',
     component: () => import('@/components/coursePage.vue')
@@ -48,9 +53,35 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/components/homeworkPage.vue')
   },
   {
+    path: '/introduce',
+    name: 'introduce',
+    component: () => import('@/components/introducePage.vue')
+  },
+ 
+  {
+    path: '/resourse',
+    name: 'resourse',
+    component: () => import('@/components/classResoursePage.vue')
+  },
+  {
     path: '/exam',
     name: 'exam',
     component: () => import('@/components/examPage.vue')
+  },
+  {
+    path: '/center',
+    name: 'center',
+    component: () => import('@/components/personPage.vue')
+  },
+  {
+    path: '/Outline',
+    name: 'Outline',
+    component: () => import('@/components/studyOutlinePage.vue')
+  },
+  {
+    path: '/calendar',
+    name: 'calendar',
+    component: () => import('@/components/calendarPage.vue')
   }
 ]
 

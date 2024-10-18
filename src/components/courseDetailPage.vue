@@ -2,6 +2,7 @@
   <TemplatePage>
     <CourseDetailComponent :course="course"> </CourseDetailComponent>
   </TemplatePage>
+  
 </template>
 
 <script setup lang="ts">
@@ -18,8 +19,8 @@ console.log(courseId.value)
 
 var course = ref({
   courseDescription:
-    '《高级语言程序设计》是一门重要的专业基础课程。本门课程主要介绍程序设计的基本知识、基本语法、基本控制结构、编程方法和常用算法，同时介绍一种高级语言（C++语言)，为其它专业课程奠定程序设计的基础。C++语言又可作为其它专业课程的编程工具。通过本门课程的学习，使学生能够将数学基础理论和专业知识结合，在掌握操作与编程技能的同时,提高其综合分析与解决问题的能力，并用于计算机系统的研发和维护，适应专业人才的培养要求。',
-  courseName: '高级语言程序设计',
+    '《移动通信网络优化技术》课程为优化路测技能的专业课程，通过介绍移动通信的网,络架构（architecture），网元（networkelement），网络信令（networksignaling），让学生,能够清楚的掌握网络优化技术的基础理论知识；通过介绍优化软件工具的使用和室内外信号,的采集测试和分析，以及部分优化专项质量的提升，让学生掌握路测人员利用工具正确数据,采集和数据整理的技能要求，为学生掌握优化的高级技能打基础',
+  courseName: '移动通信网络优化技术',
   courseImage: ''
 })
 </script>
