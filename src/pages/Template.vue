@@ -315,7 +315,8 @@ import {
   HomeIcon,
   XMarkIcon,
   CloudArrowDownIcon,
-  TableCellsIcon
+  TableCellsIcon,
+  ChatBubbleBottomCenterTextIcon
 } from '@heroicons/vue/24/outline'
 import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid'
 import smuLogo from '@/assets/icons/smulogo.svg'
@@ -333,7 +334,8 @@ const navigation = ref([
   { name: '作业', href: '/homework', icon: PencilSquareIcon, current: false },
   { name: '考试', href: '/exam', icon: BookOpenIcon, current: false },
   { name: '日历', href: '/calendar', icon: CalendarIcon, current: false },
-  { name: '云盘', href: '/cloudstorage', icon: CloudArrowDownIcon, current: false }
+  { name: '云盘', href: '/cloudstorage', icon: CloudArrowDownIcon, current: false },
+  { name: '讨论', href: '/discussion', icon: ChatBubbleBottomCenterTextIcon, current: false }
 ])
 
 const teams = [
