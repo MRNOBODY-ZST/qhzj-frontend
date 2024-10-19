@@ -45,7 +45,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import TemplatePage from './templatePage.vue'
+import TemplatePage from '../pages/Template.vue'
 
 const paymentMethods = ref([
   { id: 'google', name: 'Google Pay', value: 'google', icon: 'GooglePayIcon', checked: true },

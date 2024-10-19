@@ -1,14 +1,14 @@
 <template>
   <TemplatePage>
-    <CourseDetailComponent :course="course"> </CourseDetailComponent>
+    <CourseDetail :course="course"> </CourseDetail>
   </TemplatePage>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
 
-import TemplatePage from '@/components/templatePage.vue'
-import CourseDetailComponent from '@/components/courseDetailComponent.vue'
+import TemplatePage from '@/pages/Template.vue'
+import CourseDetail from '@/components/CourseDetail.vue'
 import { ref } from 'vue'
 
 const route = useRoute()

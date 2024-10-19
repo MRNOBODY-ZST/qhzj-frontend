@@ -1,14 +1,14 @@
 <template>
   <TemplatePage> 
     <RouterView></RouterView>
-    <BlogSectionComponent :posts = posts>
-    </BlogSectionComponent> 
+    <BlogSection :posts = posts>
+    </BlogSection> 
 </TemplatePage>
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/components/templatePage.vue'
-import BlogSectionComponent from '@/components/blogSectionComponent.vue'
+import TemplatePage from '@/pages/Template.vue'
+import BlogSection from '@/components/BlogSection.vue'
 
 var posts = [
     {

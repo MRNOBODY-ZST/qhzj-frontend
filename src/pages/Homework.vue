@@ -1,12 +1,12 @@
 <template>
 <TemplatePage>
-<TaskListComponent :projects="projects" :buttons="buttons"></TaskListComponent>
+<TaskList :projects="projects" :buttons="buttons"></TaskList>
 </TemplatePage>
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/components/templatePage.vue'
-import TaskListComponent from '@/components/taskListComponent.vue'
+import TemplatePage from '@/pages/Template.vue'
+import TaskList from '@/components/TaskList.vue'
 
 type Status = '完成' | '未完成' | '暂缓'
 

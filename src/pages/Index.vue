@@ -182,7 +182,7 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 import 'animate.css'
 import logo from '@/assets/icons/smulogo.svg'
 import '@/assets/css/index.css'
-import LoginPage from '@/components/loginPage.vue'
+import LoginPage from '@/pages/Login.vue'
 
 const navigation = [
   { name: '主页', href: '#' },

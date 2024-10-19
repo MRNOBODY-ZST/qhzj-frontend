@@ -4,13 +4,13 @@
       <h3 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">章节目录</h3>
     </div>
 
-    <TaskListComponent :buttons="buttons" :projects="projects"> </TaskListComponent>
+    <TaskList :buttons="buttons" :projects="projects"> </TaskList>
   </TemplatePage>
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/components/templatePage.vue'
-import TaskListComponent from '@/components/taskListComponent.vue'
+import TemplatePage from '@/pages/Template.vue'
+import TaskList from '@/components/TaskList.vue'
 
 type Status = '完成' | '未完成' | '暂缓'
 

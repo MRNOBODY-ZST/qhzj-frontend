@@ -9,7 +9,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { DataSet, Network, type Node, type Edge } from 'vis-network/standalone'
-import TemplatePage from '@/components/templatePage.vue'
+import TemplatePage from '@/pages/Template.vue'
 
 const visNetwork = ref<HTMLElement | null>(null)
 let network: Network | null = null

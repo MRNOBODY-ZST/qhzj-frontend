@@ -333,7 +333,7 @@ const navigation = ref([
   { name: '作业', href: '/homework', icon: PencilSquareIcon, current: false },
   { name: '考试', href: '/exam', icon: BookOpenIcon, current: false },
   { name: '日历', href: '/calendar', icon: CalendarIcon, current: false },
-  { name: '云盘', href: '/clouddisk', icon: CloudArrowDownIcon, current: false }
+  { name: '云盘', href: '/cloudstorage', icon: CloudArrowDownIcon, current: false }
 ])
 
 const teams = [
