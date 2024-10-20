@@ -1,21 +1,30 @@
 <template>
-  <TemplatePage> 
-    <FileGridList>
-        
-    </FileGridList>
+  <TemplatePage>
+    <FileGridList :files="files"> </FileGridList>
   </TemplatePage>
 </template>
 
 <script setup lang="ts">
 import TemplatePage from '@/pages/Template.vue'
 import FileGridList from '@/components/FileGridList.vue'
-import { generateManifest, availableIconPacks, type IconPackValue } from 'material-icon-theme'
-import {} from 'material-icon-theme'
+import { type File } from '@/components/FileGridList.vue'
+import { ref } from 'vue'
+import axios from 'axios'
+import { useUserStore } from '@/stores/userStore'
 
-const iconPacks: Array<IconPackValue> = availableIconPacks
+const userStore = useUserStore()
 
-console.log('Available icon packs:', iconPacks)
-const iconManifest = generateManifest().fileExtensions
+var files = ref<File[]>([])
 
-console.log('Generated icon manifest:', iconManifest)
+const fetchFiles = async () => {
+  const response = await axios.get('http://localhost:8080/api/cloudStorage/all', {
+    headers: {
+      Authorization: userStore.token
+    }
+  })
+  files.value = response.data.data
+}
+
+fetchFiles()
+console.log(files.value)
 </script>

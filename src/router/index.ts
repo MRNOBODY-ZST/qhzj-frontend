@@ -58,6 +58,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/pages/CloudStorage.vue')
   },
   {
+    path: '/cloudstorage/:fileId',
+    name: 'cloudStorageFileDetail',
+    component: () => import('@/pages/CloudStorageFileDetail.vue')
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/error',
   }

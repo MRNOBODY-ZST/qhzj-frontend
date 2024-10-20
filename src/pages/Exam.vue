@@ -17,7 +17,7 @@
                     v-for="method in paymentMethods"
                     :key="method.id"
                     :for="method.id"
-                    class="text-slate-700 has-[:checked]:ring-indigo-200 has-[:checked]:text-indigo-900 has-[:checked]:bg-indigo-50 grid grid-cols-[24px_1fr_auto] items-center gap-6 rounded-lg p-4 ring-1 ring-transparent hover:bg-slate-100"
+                    class="text-slate-700 has-[:checked]:ring-blue-200 has-[:checked]:text-blue-900 has-[:checked]:bg-blue-50 grid grid-cols-[24px_1fr_auto] items-center gap-6 rounded-lg p-4 ring-1 ring-transparent hover:bg-slate-100"
                   >
                     <component :is="method.icon" />
                     {{ method.name }}
@@ -26,7 +26,7 @@
                       :id="method.id"
                       :value="method.value"
                       type="radio"
-                      class="box-content h-1.5 w-1.5 appearance-none rounded-full border-[5px] border-white bg-white bg-clip-padding outline-none ring-1 ring-gray-950/10 checked:border-indigo-500 checked:ring-indigo-500"
+                      class="box-content h-1.5 w-1.5 appearance-none rounded-full border-[5px] border-white bg-white bg-clip-padding outline-none ring-1 ring-gray-950/10 checked:border-blue-500 checked:ring-blue-500"
                       :checked="method.checked"
                       @click="blurOnClick"
                     />

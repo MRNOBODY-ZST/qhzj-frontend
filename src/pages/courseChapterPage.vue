@@ -12,7 +12,7 @@
 import TemplatePage from '@/pages/Template.vue'
 import TaskList from '@/components/TaskList.vue'
 
-type Status = '完成' | '未完成' | '暂缓'
+type Status = '完成' | '未完成' | '暂缓';
 
 interface Project {
   id: number

@@ -1,6 +1,5 @@
 <template>
   <TemplatePage> 
-    <RouterView></RouterView>
     <BlogSection :posts = posts>
     </BlogSection> 
 </TemplatePage>
