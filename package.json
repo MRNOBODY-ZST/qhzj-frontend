@@ -27,6 +27,7 @@
     "material-icon-theme": "^5.11.1",
     "pinia": "^2.1.7",
     "prettier": "^3.3.3",
+    "vditor": "^3.10.7",
     "vis-network": "^9.1.9",
     "vue": "^3.4.29",
     "vue-router": "^4.3.3"

@@ -1,105 +1,106 @@
 <template>
-  <ul role="list" class="divide-y divide-gray-100">
-    <li v-for="discussion in discussions" :key="discussion.id" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-5 sm:flex-nowrap">
-      <div>
-        <p class="text-sm font-semibold leading-6 text-gray-900">
-          <a :href="discussion.href" class="hover:underline">{{ discussion.title }}</a>
-        </p>
-        <div class="mt-1 flex items-center gap-x-2 text-xs leading-5 text-gray-500">
-          <p>
-            <a :href="discussion.author.href" class="hover:underline">{{ discussion.author.name }}</a>
-          </p>
-          <svg viewBox="0 0 2 2" class="h-0.5 w-0.5 fill-current">
-            <circle cx="1" cy="1" r="1" />
-          </svg>
-          <p>
-            <time :dateTime="discussion.dataTime">{{ discussion.dataTime }}</time>
-          </p>
+  <div class="space-y-4">
+    <div class="flex justify-between items-center">
+      <h2 class="text-2xl font-bold leading-7 text-gray-900">讨论区</h2>
+      <a href="discussion/createDiscussion" 
+         class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        发布新的讨论
+      </a>
+    </div>
+    <ul role="list" class="space-y-4">
+      <li v-for="discussion in discussions"
+          :key="discussion.id"
+          class="bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden rounded-md">
+        <div class="px-6 py-5">
+          <div class="flex items-center justify-between">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center space-x-3">
+                <div :class="[
+                  !discussion.isOpen ? 'bg-green-500' : 'bg-purple-500',
+                  'h-2 w-2 rounded-full flex-shrink-0'
+                ]"></div>
+                <h3 class="text-base font-semibold text-gray-900 truncate pr-2">
+                  <a :href="`./discussion/${discussion.id}`" 
+                     class="hover:text-indigo-600 transition-colors duration-200">
+                    {{ discussion.title }}
+                  </a>
+                </h3>
+              </div>
+              <div class="mt-1 flex items-center gap-x-2 text-xs text-gray-500">
+                <p>
+                  <a :href="`./user/${discussion.userId}`" 
+                     class="hover:underline">
+                    用户 {{ discussion.userId }}
+                  </a>
+                </p>
+                <svg viewBox="0 0 2 2" class="h-0.5 w-0.5 fill-current">
+                  <circle cx="1" cy="1" r="1" />
+                </svg>
+                <p>
+                  <time :dateTime="discussion.createTime">
+                    {{ formatDateTime(discussion.createTime) }}
+                  </time>
+                </p>
+              </div>
+            </div>
+            <div class="ml-4 flex-shrink-0">
+              <span :class="[
+                !discussion.isOpen ? 'bg-green-100 text-green-800' : 'bg-purple-100 text-purple-800',
+                'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize'
+              ]">
+                {{ !discussion.isOpen ? 'open' : 'closed' }}
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-      <dl class="flex w-full flex-none justify-between gap-x-8 sm:w-auto">
-        <div class="flex -space-x-0.5">
-          <dt class="sr-only">Commenters</dt>
-          <dd v-for="commenter in discussion.commenters" :key="commenter.id">
-            <img class="h-6 w-6 rounded-full bg-gray-50 ring-2 ring-white" :src="commenter.imageUrl" :alt="commenter.name" />
-          </dd>
-        </div>
-        <div class="flex w-16 gap-x-2.5">
-          <dt>
-            <span class="sr-only">Total comments</span>
-            <CheckCircleIcon v-if="discussion.status === false" class="h-6 w-6 text-gray-400" aria-hidden="true" />
-            <ChatBubbleLeftIcon v-else class="h-6 w-6 text-gray-400" aria-hidden="true" />
-          </dt>
-          <dd class="text-sm leading-6 text-gray-900">{{ discussion.totalComments }}</dd>
-        </div>
-      </dl>
-    </li>
-  </ul>
+      </li>
+    </ul>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ChatBubbleLeftIcon, CheckCircleIcon } from '@heroicons/vue/24/outline'
-
-
-
-interface Author {
-  href: string | undefined
-  name: string
-  imageUrl: string
-}
-
-interface commenters {
-  id: string
-  href: string | undefined
-  name: string
-  imageUrl: string
-}
-
 interface Discussion {
-  id: number
-  title: string
-  author: Author
-  href: string | undefined
-  commenters: commenters[] // 修改为数组
-  totalComments: number
-  status: boolean
-  dataTime: Date
+  id: number;
+  userId: string;
+  title: string;
+  content: string;
+  createTime: string;
+  updateTime: string;
+  isOpen: boolean;
+  showDetails?: boolean;
 }
 
 interface Props {
-  discussions?: Discussion[]
+  discussions: Discussion[]
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  discussions: () => [
-    {
-      id: 1,
-      title: "Vue 3 和 TypeScript 的最佳实践",
-      author: {
-        href: "123",
-        name: "Michael Foster",
-        imageUrl: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-      },
-      href: "discussion/1",
-      commenters: [
-        {
-          id: "123123",
-          href: "123",
-          name: "Michael Foster",
-          imageUrl: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-        }
-      ],
-      dataTime: new Date('1995-12-17T03:24:00'),
-      totalComments: 2,
-      status: true,
+const props = defineProps<Props>();
+
+const formatDateTime = (dateString: string | null): string => {
+  if (!dateString) return '日期未知';
+  
+  try {
+    // 处理后端返回的日期字符串
+    const date = new Date(dateString.replace(' ', 'T'));
+    if (isNaN(date.getTime())) {
+      return '无效日期';
     }
-  ]
-})
-
-const formatDate = (date: Date) => {
-  return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
-}
-
+    
+    return new Intl.DateTimeFormat('zh-CN', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(date);
+  } catch (error) {
+    console.error('日期解析错误:', error);
+    return '日期错误';
+  }
+};
 </script>
 
-
+<style scoped>
+/* 如果需要，可以在这里添加组件特定的样式 */
+</style>

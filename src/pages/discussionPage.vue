@@ -1,39 +1,60 @@
 <template>
-    <TemplatePage>
-      <h1 class="text-3xl font-bold text-gray-900 my-6">讨论区</h1>
-      <DiscussionComponent :discussion="discussions" />
-    </TemplatePage>
-  </template>
-  
-  <script setup lang="ts">
-  import TemplatePage from '@/pages/Template.vue'
-  import DiscussionComponent from '@/components/discussionComponent.vue'
-  
-var discussions = [
-    {
-    id: 1,
-    title: "Vue 3 和 TypeScript 的最佳实践",
-    author: {
-      href: "123",
-      name: "Michael Foster",
-      imageUrl: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-    },
-    href:"discussion/1",
-    commenters:{
-      id:"123123",
-      href: "123",
-      name: "Michael Foster",
-      imageUrl: "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+  <Template>
+    <DiscussionComponent
+      v-if="discussions.length"
+      :discussions="discussions"
+    />
+  </Template>
+</template>
+
+<script setup lang="ts">
+import Template from './Template.vue'
+import DiscussionComponent from '@/components/discussionComponent.vue'
+import discussionCreateComponent from '@/components/discussionCreateComponent.vue'
+import { ref, onMounted } from 'vue'
+import axios from 'axios'
+import { useUserStore } from '@/stores/userStore'
+
+const userStore = useUserStore()
+
+interface Discussion {
+  id: number;
+  userId: string;
+  title: string;
+  content: string;
+  createTime: string;
+  updateTime: string;
+  isOpen: boolean;
+}
+
+const discussions = ref<Discussion[]>([])
+const isCreateModalOpen = ref(false)
+
+const fetchDiscussions = async () => {
+  try {
+    const response = await axios({
+      method: 'post',
+      url: 'http://localhost:8080/api/discussion',
+      headers: {
+        'Authorization': userStore.token,
+      },
+      params: {
+        // 如果需要任何查询参数，可以在这里添加
+        // 例如：page: 1, limit: 10
+      }
+    })
+
+    if (response.data && response.data.data) {
+      discussions.value = response.data.data
+    } else {
+      console.error('Unexpected response format:', response.data)
+    }
+  } catch (error) {
+    console.error('Error fetching discussions:', error)
+  }
+}
 
 
-    },
-    dataTime: new Date('1995-12-17T03:24:00'),
-    totalComments: 2,
-    status:true,
-  },
 
-
- ]
-  
-
-  </script>
+onMounted(fetchDiscussions)
+</script>
