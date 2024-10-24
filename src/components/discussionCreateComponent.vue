@@ -1,111 +1,235 @@
 <template>
-  <div class="bg-white p-6 rounded-lg shadow">
-    <h2 class="text-xl font-semibold text-gray-900 mb-4">新建讨论</h2>
-    <form @submit.prevent="submitForm" class="space-y-4">
-      <div>
-        <label for="title" class="block text-sm font-medium text-gray-700 mb-1">标题</label>
-        <input 
-          type="text" 
-          id="title" 
-          v-model="form.title" 
-          required 
-          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="请输入讨论标题"
-        >
+  <div class="bg-white">
+    <!-- 成功提示 -->
+    <div v-if="showSuccess"
+         class="fixed top-4 right-4 rounded-md bg-green-50 p-4 z-50">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <CheckCircleIcon class="h-5 w-5 text-green-400" aria-hidden="true" />
+        </div>
+        <div class="ml-3">
+          <p class="text-sm font-medium text-green-800">发布成功</p>
+        </div>
+        <div class="ml-auto pl-3">
+          <div class="-mx-1.5 -my-1.5">
+            <button
+              type="button"
+              @click="showSuccess = false"
+              class="inline-flex rounded-md bg-green-50 p-1.5 text-green-500 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 focus:ring-offset-green-50"
+            >
+              <span class="sr-only">关闭</span>
+              <XMarkIcon class="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
-      <div>
-        <label for="content" class="block text-sm font-medium text-gray-700 mb-1">内容</label>
-        <div id="vditor" class="w-full rounded-md overflow-hidden"></div>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        <!-- 标题区域 -->
+        <div class="px-4 sm:px-0">
+          <h1 class="text-2xl font-semibold leading-7 text-gray-900">新建讨论</h1>
+          <p class="mt-1 text-sm leading-6 text-gray-600">
+            在这里发起一个新的讨论话题
+          </p>
+        </div>
+
+        <!-- 错误提示 -->
+        <div v-if="error" 
+             class="mt-4 rounded-md bg-red-50 p-4">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <XCircleIcon class="h-5 w-5 text-red-400" aria-hidden="true" />
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800">{{ error }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <form @submit.prevent="submitForm" class="mt-6 space-y-8">
+          <div class="grid grid-cols-1 gap-x-8 gap-y-6">
+            <!-- 标题输入 -->
+            <div>
+              <label for="title" class="block text-sm font-medium leading-6 text-gray-900">
+                标题
+              </label>
+              <div class="mt-2">
+                <input
+                  type="text"
+                  id="title"
+                  v-model="form.title"
+                  required
+                  class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                  placeholder="请输入讨论标题"
+                />
+              </div>
+            </div>
+
+            <!-- 内容编辑器 -->
+            <div>
+              <label for="content" class="block text-sm font-medium leading-6 text-gray-900">
+                内容
+              </label>
+              <div class="mt-2">
+                <div id="vditor" class="w-full rounded-md overflow-hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 按钮组 -->
+          <div class="mt-8 flex justify-end gap-x-4">
+            <button
+              type="button"
+              @click="handleCancel"
+              class="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+            >
+              取消
+            </button>
+            <button
+              type="submit"
+              :disabled="isSubmitting"
+              class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:bg-indigo-300 disabled:cursor-not-allowed"
+            >
+              {{ isSubmitting ? '发布中...' : '发布讨论' }}
+            </button>
+          </div>
+        </form>
       </div>
-      <div class="flex justify-end">
-        <button 
-          type="submit" 
-          class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-        >
-          发布讨论
-        </button>
-      </div>
-    </form>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, onMounted, ref } from 'vue';
+import { reactive, onMounted, onUnmounted, ref } from 'vue';
 import Vditor from 'vditor';
 import 'vditor/dist/index.css';
+import { useRouter } from 'vue-router';
+import { CheckCircleIcon, XMarkIcon, XCircleIcon } from '@heroicons/vue/20/solid'
+
+interface Props {
+  isOpen: boolean;
+}
+
+const props = defineProps<Props>();
+const emit = defineEmits(['close', 'submit']);
+const router = useRouter();
+
+const error = ref('');
+const vditor = ref<Vditor | null>(null);
+const isSubmitting = ref(false);
+const showSuccess = ref(false);
 
 const form = reactive({
   title: '',
-  content: '',
+  content: ''
 });
 
-const vditor = ref<Vditor | null>(null);
+const handleCancel = () => {
+  if (form.title.trim() || (vditor.value && vditor.value.getValue().trim())) {
+    if (window.confirm('确定要取消编辑吗？已输入的内容将会丢失。')) {
+      resetForm();
+      emit('close');
+      router.push('/discussion');
+    }
+  } else {
+    emit('close');
+    router.push('/discussion');
+  }
+};
+
+const resetForm = () => {
+  form.title = '';
+  if (vditor.value) {
+    vditor.value.setValue('');
+  }
+  error.value = '';
+};
 
 onMounted(() => {
   vditor.value = new Vditor('vditor', {
     height: 400,
     mode: 'ir',
-    placeholder: '请输入 Markdown 格式的内容...',
+    placeholder: '请输入内容...',
     toolbar: [
-      'emoji', 'headings', 'bold', 'italic', 'strike', 'link', 
-      '|', 
-      'list', 'ordered-list', 'check', 'outdent', 'indent', 
-      '|', 
-      'quote', 'line', 'code', 'inline-code', 
-      '|', 
-      'upload', 'table', 
-      '|', 
+      'emoji', 'headings', 'bold', 'italic', 'strike', 'link',
+      '|',
+      'list', 'ordered-list', 'check', 'outdent', 'indent',
+      '|',
+      'quote', 'line', 'code', 'inline-code',
+      '|',
+      'upload', 'table',
+      '|',
       'undo', 'redo',
       '|',
       'fullscreen', 'preview'
     ],
-    toolbarConfig: {
-      pin: true,
-    },
-    cache: {
-      enable: false,
-    },
-    preview: {
-      delay: 200,
-      mode: 'editor',
-    },
-    counter: {
-      enable: true,
-      type: 'markdown',
-    },
-    theme: 'classic',
-    icon: 'material',
+    after: () => {
+      document.getElementById('title')?.focus();
+    }
   });
 });
 
-const submitForm = () => {
-  if (vditor.value) {
-    form.content = vditor.value.getValue();
+const submitForm = async () => {
+  if (!form.title.trim()) {
+    error.value = '请输入标题';
+    return;
   }
-  console.log('Submitting form:', form);
-  // 这里添加提交表单的逻辑
+
+  if (!vditor.value) {
+    error.value = '编辑器未初始化';
+    return;
+  }
+
+  const content = vditor.value.getValue().trim();
+  if (!content) {
+    error.value = '请输入内容';
+    return;
+  }
+
+  isSubmitting.value = true;
+  error.value = '';
+
+  try {
+    await emit('submit', {
+      title: form.title.trim(),
+      content: content
+    });
+    
+    showSuccess.value = true;
+    setTimeout(() => {
+      resetForm();
+      emit('close');
+      router.push('/discussion');
+    }, 1500);
+  } catch (err) {
+    error.value = '发布失败，请稍后重试';
+    console.error('Submit error:', err);
+  } finally {
+    isSubmitting.value = false;
+  }
 };
+
+onUnmounted(() => {
+  if (vditor.value) {
+    vditor.value.destroy();
+  }
+});
+
+const handleEscKey = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    handleCancel();
+  }
+};
+
+onMounted(() => {
+  window.addEventListener('keydown', handleEscKey);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleEscKey);
+});
 </script>
 
-<style scoped>
-:deep(.vditor) {
-  border: 1px solid #e2e8f0;
-}
-
-:deep(.vditor-toolbar) {
-  border-bottom: 1px solid #e2e8f0;
-  background-color: #f8fafc;
-}
-
-:deep(.vditor-ir) {
-  padding: 16px;
-}
-
-:deep(.vditor-toolbar__item) {
-  padding: 6px;
-}
-
-:deep(.vditor-toolbar__divider) {
-  margin: 0 6px;
-}
-</style>
