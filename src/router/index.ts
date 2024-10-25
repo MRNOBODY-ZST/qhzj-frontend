@@ -5,67 +5,81 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     name: 'index',
-    component: () => import('@/components/indexPage.vue')
+    component: () => import('@/pages/Index.vue')
   },
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/components/loginPage.vue')
+    component: () => import('@/pages/Login.vue')
   },
   {
     path: '/error',
     name: 'error',
-    component: () => import('@/components/errorPage.vue')
+    component: () => import('@/pages/Error.vue')
   },
   {
     path: '/home',
     name: 'home',
-    component: () => import('@/components/homePage.vue')
+    component: () => import('@/pages/Home.vue')
   },
   {
     path: '/course',
     name: 'course',
-    component: () => import('@/components/coursePage.vue')
+    component: () => import('@/pages/Course.vue')
   },
   {
     path: '/course/:courseId',
     name: 'courseDetail',
-    component: () => import('@/components/courseDetailPage.vue')
+    component: () => import('@/pages/courseDetailPage.vue')
   },
   {
     path: '/course/chapter/:courseId',
     name: 'courseChapter',
-    component: () => import('@/components/courseChapterPage.vue')
+    component: () => import('@/pages/courseChapterPage.vue')
   },
   {
     path: '/course/knowledgegraph/:courseId',
     name: 'courseKnowledgeGraph',
-    component: () => import('@/components/courseKnowledgeGraphPage.vue')
+    component: () => import('@/pages/courseKnowledgeGraphPage.vue')
   },
   {
     path: '/homework',
     name: 'homework',
-    component: () => import('@/components/homeworkPage.vue')
+    component: () => import('@/pages/Homework.vue')
   },
   {
     path: '/exam',
     name: 'exam',
-    component: () => import('@/components/examPage.vue')
+    component: () => import('@/pages/Exam.vue')
   },
   {
-    path: '/learningCenter',
-    name: 'learningCenter',
-    component: () => import('@/components/learningCenterPage.vue')
+    path: '/cloudstorage',
+    name: 'cloudstorage',
+    component: () => import('@/pages/Exam.vue')
   },
   {
-    path: '/knowledgeGraph',
-    name: 'knowledgeGraph',
-    component: () => import('@/components/knowledgeGraphPage.vue')
+    path: '/discussion',
+    name: 'discussion',
+    component: () => import('@/pages/discussionPage.vue')
   },
   {
-    path: '/vditorComponent',
-    name: 'vditorComponent',
-    component: () => import('@/components/vditorComponent.vue')
+    path: '/discussion/:discussionId',
+    name: 'discussiondetail',
+    component: () => import('@/pages/discussionDetailPage.vue')
+  },
+  {
+    path: '/discussion/createDiscussion',
+    name: 'createDiscussion',
+    component: () => import('@/pages/discussionCreatePage.vue')
+  },
+  {
+    path: '/cloudstorage/:fileId',
+    name: 'cloudStorageFileDetail',
+    component: () => import('@/pages/CloudStorageFileDetail.vue')
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/error',
   }
 ]
 
