@@ -41,7 +41,7 @@ interface Discussion {
   content: string;
   createTime: string;
   updateTime: string;
-  is_open: boolean;
+  isOpen: boolean;
   replies: Reply[];
 }
 
