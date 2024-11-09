@@ -12,19 +12,19 @@
          <div class="hidden sm:mt-32 sm:flex lg:mt-16">
            <div class="relative rounded-full px-5 py-3 text-lg leading-6 text-gray-500 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
              课程知识图谱
-             <a href="#" class="whitespace-nowrap font-semibold text-indigo-600">
+             <a href="#" class="whitespace-nowrap font-semibold text-blue-600">
                <span class="absolute inset-0" aria-hidden="true" />进入<span aria-hidden="true">></span></a>
            </div>
          </div>
          <h1 class="mt-24 text-pretty text-5xl font-semibold tracking-tight text-gray-900 sm:mt-10 sm:text-7xl">移动通信网络优化技术</h1>
          <p class="mt-8 text-pretty text-lg font-medium text-gray-500 sm:text-xl/8">《移动通信网络优化技术》课程为优化路测技能的专业课程，通过介绍移动通信的网络架构，网元，网络信令，让学生,能够清楚的掌握网络优化技术的基础理论知识；通过介绍优化软件工具的使用和室内外信号,的采集测试和分析，以及部分优化专项质量的提升，让学生掌握路测人员利用工具正确数据,采集和数据整理的技能要求，为学生掌握优化的高级技能打基础</p>
          <div class="mt-10 flex items-center gap-x-6">
-           <a href="#" class="rounded-md bg-indigo-600 px-4 py-3 text-lg font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">开始学习</a>
+           <a href="#" class="rounded-md bg-blue-600 px-4 py-3 text-lg font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">开始学习</a>
            <a href="#" class="text-lg px-4 py-3 font-semibold leading-6 text-gray-900">讨论区<span aria-hidden="true">→</span></a>
          </div>
        </div>
      </div>
-     <div class="relative lg:col-span-5 lg:-mr-8 xl:inset-0 xl:left-1/1 xl:mr-0  xl:mr-0 pt-2 mt-40 ">
+     <div class="relative lg:col-span-5 lg:-mr-8 xl:inset-0 xl:left-1/1 xl:mr-0 pt-2 mt-40 ">
        <img class="aspect-[3/2] w-full bg-gray-50   lg:inset-10px lg:aspect-auto lg:h-100" :src="image"  alt="Course Image" />
      </div>
    </div>
@@ -74,7 +74,7 @@
                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.place }}</td>
                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ person.time }}</td>
                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0">
-                 <a href="#" class="text-indigo-600 hover:text-indigo-900"
+                 <a href="#" class="text-blue-600 hover:text-blue-900"
                    ><span class="sr-only">, {{ person.name }}</span></a>
                </td>
              </tr>
@@ -101,7 +101,7 @@
          <div class="mt-10 flex items-center gap-x-6">
            <a
              href="#"
-             class="rounded-md bg-indigo-600 px-4 py-3 text-lg font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+             class="rounded-md bg-blue-600 px-4 py-3 text-lg font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
              >点击跳转云盘</a>
          </div>
        </div>
@@ -112,7 +112,7 @@
 
 <script setup lang="ts">
 import smuLogo from '@/assets/icons/smulogo.svg';
-import image from '@/assets/image/OIP-C.jfif';
+import image from '@/assets/images/1537506682268839.jpg';
 import { ref, onMounted } from 'vue';
 import axios, { type AxiosRequestConfig } from 'axios';
 import FormData from 'form-data';

@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import Template from './Template.vue'
+import Template from '@/components/Template.vue'
 import FileDetail from '@/components/FileDetail.vue'
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
@@ -16,7 +16,7 @@ import { type File } from '@/components/FileDetail.vue'
 const route = useRoute()
 const userStore = useUserStore()
 
-var file = ref<File | null>(null)
+const file = ref<File | null>(null)
 
 console.log(route.params.fileId)
 

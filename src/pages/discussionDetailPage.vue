@@ -18,7 +18,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
-import Template from './Template.vue'
+import Template from '@/components/Template.vue'
 import DiscussionDetailComponent from '@/components/discussionDetailComponent.vue'
 import { useUserStore } from '@/stores/userStore'
 

@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/pages/Template.vue'
+import TemplatePage from '@/components/Template.vue'
 import FileGridList from '@/components/FileGridList.vue'
 import { type File } from '@/components/FileGridList.vue'
 import { ref } from 'vue'

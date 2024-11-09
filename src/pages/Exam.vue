@@ -1,5 +1,5 @@
 <template>
-    <TemplatePage>
+    <Template>
       <div class="mt-4 -mb-3">
         <div class="not-prose relative bg-slate-50 rounded-xl overflow-hidden dark:bg-slate-800/25">
         <div
@@ -40,12 +40,12 @@
         ></div>
       </div>
     </div>
-  </TemplatePage>
+  </Template>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import TemplatePage from '../pages/Template.vue'
+import Template from '@/components/Template.vue'
 
 const paymentMethods = ref([
   { id: 'google', name: 'Google Pay', value: 'google', icon: 'GooglePayIcon', checked: true },
