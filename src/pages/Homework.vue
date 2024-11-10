@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/pages/Template.vue'
+import TemplatePage from '@/components/Template.vue'
 import TaskList from '@/components/TaskList.vue'
 
 type Status = '完成' | '未完成' | '暂缓'

@@ -10,6 +10,6 @@
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/pages/Template.vue'
+import TemplatePage from '@/components/Template.vue'
 import Status from '@/components/Status.vue'
 </script>

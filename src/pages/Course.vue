@@ -6,10 +6,10 @@
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/pages/Template.vue'
+import TemplatePage from '@/components/Template.vue'
 import BlogSection from '@/components/BlogSection.vue'
 
-var posts = [
+const posts = [
     {
       id: 1,
       title: 'Boost your conversion rate',

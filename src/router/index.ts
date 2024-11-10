@@ -33,14 +33,14 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/pages/courseDetailPage.vue')
   },
   {
-    path: '/course/chapter/:courseId',
-    name: 'courseChapter',
-    component: () => import('@/pages/courseChapterPage.vue')
-  },
-  {
     path: '/course/knowledgegraph/:courseId',
     name: 'courseKnowledgeGraph',
     component: () => import('@/pages/courseKnowledgeGraphPage.vue')
+  },
+  {
+    path: '/course/knowledgegraph/learningcenter/:courseId/:knowledgeGraphNodeId',
+    name: 'learningCenter',
+    component: () => import('@/pages/KnowledgeGraphLearningCenter.vue')
   },
   {
     path: '/homework',

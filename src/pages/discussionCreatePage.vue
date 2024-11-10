@@ -14,7 +14,7 @@
   </template>
   
   <script setup lang="ts">
-  import Template from './Template.vue'
+  import Template from '@/components/Template.vue'
   import DiscussionComponent from '@/components/discussionComponent.vue'
   import discussionCreateComponent from '@/components/discussionCreateComponent.vue'
   import { ref, onMounted } from 'vue'
