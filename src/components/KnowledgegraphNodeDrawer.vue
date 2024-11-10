@@ -60,7 +60,7 @@
                                                         class="absolute -inset-2.5"
                                                     />
                                                     <span class="sr-only"
-                                                        >关闭面板</span
+                                                    >关闭面板</span
                                                     >
                                                     <XMarkIcon
                                                         class="h-6 w-6"
@@ -96,12 +96,14 @@
                                         <div class="flex pb-8">
                                             <button
                                                 type="button"
+                                                @click="navigateToLearningCenter"
                                                 class="flex-1 rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                                             >
                                                 知识点学习中心
                                             </button>
                                             <button
                                                 type="button"
+                                                @click="navigateToDiscussion"
                                                 class="ml-3 flex-1 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
                                             >
                                                 讨论区
@@ -121,6 +123,7 @@
 <script setup lang="ts">
 import Divider from "@/components/Divider.vue"
 import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import {
     Dialog,
     DialogPanel,
@@ -135,10 +138,12 @@ interface Props {
     open?: boolean
     knowledgeGraphNodeId?: string
     knowledgeGraphNodeLabel?: string
+    courseId?: string // 添加courseId属性
 }
 
 const props = defineProps<Props>()
 const emit = defineEmits(['update:open'])
+const router = useRouter()
 
 const chart1 = ref<HTMLElement | null>(null)
 const chart2 = ref<HTMLElement | null>(null)
@@ -147,6 +152,22 @@ let chartInstance2: echarts.ECharts | null = null
 
 const handleClose = () => {
     emit('update:open', false)
+}
+
+// 导航到学习中心
+const navigateToLearningCenter = () => {
+    if (props.courseId && props.knowledgeGraphNodeId) {
+        router.push(`/course/knowledgegraph/learningcenter/${props.courseId}/${props.knowledgeGraphNodeId}`)
+        handleClose()
+    }
+}
+
+// 导航到讨论区
+const navigateToDiscussion = () => {
+    if (props.courseId && props.knowledgeGraphNodeId) {
+        router.push(`/course/knowledgegraph/disscussion/${props.courseId}/${props.knowledgeGraphNodeId}`)
+        handleClose()
+    }
 }
 
 // 第一个饼图配置

@@ -7,15 +7,20 @@
     <KnowledgegraphNodeDrawer
         :knowledge-graph-node-id="knowledgeGraphNodeId"
         :knowledge-graph-node-label="knowledgeGraphNodeLabel"
+        :course-id="course"
         v-model:open="open"
     ></KnowledgegraphNodeDrawer>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { DataSet, Network, type Node, type Edge } from 'vis-network/standalone'
 import TemplatePage from '@/components/Template.vue'
 import KnowledgegraphNodeDrawer from '@/components/KnowledgegraphNodeDrawer.vue'
+
+const route = useRoute()
+const course = ref<string>(route.params.courseId)
 
 interface CustomNode extends Node {
     difficulty?: string

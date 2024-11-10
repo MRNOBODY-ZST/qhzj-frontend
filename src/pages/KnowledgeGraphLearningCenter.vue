@@ -1,12 +1,19 @@
 <script setup lang="ts">
 import Template from '@/components/Template.vue'
 import * as echarts from 'echarts'
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import 'vditor/dist/index.css'
+import Vditor from 'vditor'
+import Divider from "@/components/Divider.vue"
 
+// Chart refs with proper typing
 const chart1 = ref<HTMLElement | null>(null)
 const chart2 = ref<HTMLElement | null>(null)
 let chartInstance1: echarts.ECharts | null = null
 let chartInstance2: echarts.ECharts | null = null
+
+// Vditor preview element ref
+const md_content = ref<string>("# Markdown Content\n\nThis is a test content.")
 
 const getPieChart1Options = () => ({
     title: {
@@ -122,13 +129,28 @@ const initCharts = () => {
     }
 }
 
+const initVditor = async () => {
+    await nextTick()
+    const element = document.getElementById('vditor')
+    if (element) {
+        await Vditor.preview(element, md_content.value, {
+            after: () => {
+                console.log('Vditor preview rendered')
+            }
+        })
+    } else {
+        console.error('Vditor element not found')
+    }
+}
+
 const handleResize = () => {
     chartInstance1?.resize()
     chartInstance2?.resize()
 }
 
-onMounted(() => {
+onMounted(async () => {
     initCharts()
+    await initVditor()
     window.addEventListener('resize', handleResize)
 })
 
@@ -141,20 +163,37 @@ onUnmounted(() => {
 
 <template>
     <Template>
-        <div class="px-6">
-            <div class="flex gap-6">
+        <div class="container mx-auto px-6">
+            <!-- 图表容器 -->
+            <div class="grid grid-cols-2 gap-6 mb-6">
                 <div
                     ref="chart1"
-                    class="flex-1 h-96 shadow-lg rounded-lg bg-white"
+                    class="h-96 shadow-lg rounded-lg bg-white"
                 ></div>
                 <div
                     ref="chart2"
-                    class="flex-1 h-96 shadow-lg rounded-lg bg-white"
+                    class="h-96 shadow-lg rounded-lg bg-white"
                 ></div>
+            </div>
+            <!-- Vditor容器 -->
+            <div class="shadow-lg rounded-lg bg-white p-4 mb-6">
+                <div id="vditor"></div>
+            </div>
+            <div class="shadow-lg rounded-lg bg-white p-4 mb-6">
+                <div class="font-bold text-2xl mb-2">
+                    习题中心
+                </div>
+                <Divider class="mb-2"></Divider>
+                <div class="text-base text-gray-900">
+
+                </div>
+            </div>
+            <div class="shadow-lg rounded-lg bg-white p-4 mb-6">
+                <div class="font-bold text-2xl mb-2">
+                    相关资源
+                </div>
+                <Divider class="mb-2"></Divider>
             </div>
         </div>
     </Template>
 </template>
-
-<style scoped>
-</style>
