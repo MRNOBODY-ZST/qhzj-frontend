@@ -50,7 +50,7 @@
                         >
                             <dt>
                                 <div
-                                    class="absolute rounded-md bg-indigo-500 p-3"
+                                    class="absolute rounded-md bg-blue-500 p-3"
                                 >
                                     <component
                                         :is="feature.icon"
@@ -101,7 +101,7 @@
                                 >
                                     <div class="text-sm">
                                         <a
-                                            class="font-medium text-indigo-600 hover:text-indigo-500"
+                                            class="font-medium text-blue-600 hover:text-blue-500"
                                             href="#"
                                         >
                                             查看<span class="sr-only">

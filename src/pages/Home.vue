@@ -1,7 +1,7 @@
 <template>
   <TemplatePage>
     <Status
-      :average-score="100"
+      :average-score="85"
       :homework-percentage="0.95"
       :exam-percentage="0.98"
       :date-range="7"

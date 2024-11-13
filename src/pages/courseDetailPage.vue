@@ -22,7 +22,7 @@
 import { useRoute } from 'vue-router'
 import TemplatePage from '@/components/Template.vue'
 import CourseDetail from '@/components/CourseDetail.vue'
-import CourseImage from '@/assets/images/1537506682268839.jpg'
+import CourseImage from '@/assets/images/20241113160535.png'
 import CourseFeature from '@/components/CourseFeature.vue'
 import Divider from '@/components/Divider.vue'
 import ListComponent from '@/components/ListComponent.vue'
@@ -35,7 +35,7 @@ console.log(courseId.value)
 
 const course = ref({
     description:
-        '《高级语言程序设计》是一门重要的专业基础课程。本门课程主要介绍程序设计的基本知识、基本语法、基本控制结构、编程方法和常用算法，同时介绍一种高级语言（C++语言)，为其它专业课程奠定程序设计的基础。C++语言又可作为其它专业课程的编程工具。通过本门课程的学习，使学生能够将数学基础理论和专业知识结合，在掌握操作与编程技能的同时,提高其综合分析与解决问题的能力，并用于计算机系统的研发和维护，适应专业人才的培养要求。',
+        '《移动通信网络优化技术》为通信工程专业实践类课程，通过介绍移动通信的网络架构(architecture)，网元(network element)，网络信令(network signaling),让学生能够清楚的掌握网络优化技术的基础理论知识；通过介绍优化软件工具的使用和室内外信号的采集测试和分析，以及部分优化专项质量的提升，让学生掌握路测人员利用工具正确数据采集和数据整理的技能要求。同时，通过实施智慧航运和港口应用背景下的项目式实践教学，培养学生解决复杂移动通信网络工程问题的能力和创新能力，提升学生的职业素养和迁移能力，为学生的终身持续发展奠定了坚实的基础。',
     name: '移动通信网络优化',
     image: CourseImage
 })
