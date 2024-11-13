@@ -55,7 +55,7 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/cloudstorage',
     name: 'cloudstorage',
-    component: () => import('@/pages/Exam.vue')
+    component: () => import('@/pages/CloudStorage.vue')
   },
   {
     path: '/discussion',

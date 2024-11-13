@@ -18,6 +18,9 @@ import { useRoute } from 'vue-router'
 import { DataSet, Network, type Node, type Edge } from 'vis-network/standalone'
 import TemplatePage from '@/components/Template.vue'
 import KnowledgegraphNodeDrawer from '@/components/KnowledgegraphNodeDrawer.vue'
+import { useUserStore } from '@/stores/userStore'
+
+const userStore = useUserStore()
 
 const route = useRoute()
 const course = ref<string>(route.params.courseId)
@@ -1175,7 +1178,7 @@ onMounted(() => {
             }
         }
     })
-
+    if (userStore)
     window.addEventListener('resize', resizeNetwork)
 })
 

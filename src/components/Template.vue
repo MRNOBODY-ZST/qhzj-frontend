@@ -398,13 +398,62 @@ import {
 } from '@heroicons/vue/24/outline'
 import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid'
 import smuLogo from '@/assets/icons/smulogo.svg'
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useUserStore } from '@/stores/userStore'
+import axios from 'axios'
 
-var avata = smuLogo
-var username: string = '用户名'
-
+const userStore = useUserStore()
 const route = useRoute()
+
+const avata = ref<string | null>(null)
+const username = ref<string>('用户名')
+
+const fetchUser = async () => {
+    try {
+        const response = await axios.get('http://localhost:8080/api/user', {
+            headers: {
+                Authorization: userStore.token
+            }
+        })
+        return response.data.data
+    } catch (error) {
+        console.error('Error fetching user data:', error)
+        return null
+    }
+}
+
+const fetchUserPict = async (etag: string) => {
+    try {
+        const response = await axios.get(
+            'http://localhost:8080/api/cloudStorage/download',
+            {
+                headers: {
+                    Authorization: userStore.token
+                },
+                params: {
+                    etag: etag
+                }
+            }
+        )
+        return response.data.data
+    } catch (error) {
+        console.error('Error fetching user picture:', error)
+        return null
+    }
+}
+
+onMounted(async () => {
+    const userData = await fetchUser()
+    if (userData) {
+        username.value = userData.username || '用户名'
+    }
+    userStore.setRole(userData.role);
+    const userPictureUrl = await fetchUserPict(userData.userpict)
+    if (userPictureUrl) {
+        avata.value = userPictureUrl
+    }
+})
 
 const navigation = ref([
     { name: '主页', href: '/home', icon: HomeIcon, current: true },
@@ -443,6 +492,7 @@ const teams = [
         current: false
     }
 ]
+
 const userNavigation = [
     { name: '个人资料', href: '#' },
     { name: '登出', href: '#' }

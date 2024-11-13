@@ -1,28 +1,30 @@
 <template>
-  <TemplatePage>
-    <FileGridList :files="files"> </FileGridList>
-  </TemplatePage>
+    <TemplatePage>
+        <FileGridList :files="files"></FileGridList>
+    </TemplatePage>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import TemplatePage from '@/components/Template.vue'
-import FileGridList from '@/components/FileGridList.vue'
-import { type File } from '@/components/FileGridList.vue'
+import FileGridList, { type File } from '@/components/FileGridList.vue'
 import { ref } from 'vue'
 import axios from 'axios'
 import { useUserStore } from '@/stores/userStore'
 
 const userStore = useUserStore()
 
-var files = ref<File[]>([])
+let files = ref<File[]>([])
 
 const fetchFiles = async () => {
-  const response = await axios.get('http://localhost:8080/api/cloudStorage/all', {
-    headers: {
-      Authorization: userStore.token
-    }
-  })
-  files.value = response.data.data
+    const response = await axios.get(
+        'http://localhost:8080/api/cloudStorage/all',
+        {
+            headers: {
+                Authorization: userStore.token
+            }
+        }
+    )
+    files.value = response.data.data
 }
 
 fetchFiles()

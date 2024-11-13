@@ -1,25 +1,39 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 
 export const useUserStore = defineStore('user', () => {
-  const token = ref<string | null>(localStorage.getItem('userToken'))
+    const token = ref<string | null>(localStorage.getItem('userToken'))
+    const role = ref<string | null>(localStorage.getItem('userRole'))
 
-  function setToken(newToken: string) {
-    token.value = newToken
-    localStorage.setItem('userToken', newToken)
-  }
+    function setRole(newRole: string) {
+        role.value = newRole
+        localStorage.setItem('userRole', newRole)
+    }
 
-  function clearToken() {
-    token.value = null
-    localStorage.removeItem('userToken')
-  }
+    function clearRoll() {
+        role.value = null
+        localStorage.removeItem('userRole')
+    }
 
-  const isLoggedIn = computed(() => !!token.value)
+    function setToken(newToken: string) {
+        token.value = newToken
+        localStorage.setItem('userToken', newToken)
+    }
 
-  return {
-    token,
-    setToken,
-    clearToken,
-    isLoggedIn
-  }
+    function clearToken() {
+        token.value = null
+        localStorage.removeItem('userToken')
+    }
+
+    const isLoggedIn = computed(() => !!token.value)
+
+    return {
+        token,
+        setToken,
+        clearToken,
+        role,
+        setRole,
+        clearRoll,
+        isLoggedIn
+    }
 })
