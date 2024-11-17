@@ -10,6 +10,16 @@
         :course-id="course"
         v-model:open="open"
     ></KnowledgegraphNodeDrawer>
+    <KnowledgeNodeModal
+        :is-open="contextMenuOpen"
+        :node-id="selectedNodeData.id"
+        :node-label="selectedNodeData.label"
+        :node-data="selectedNodeData"
+        @close="handleContextMenuClose"
+        @add-node="handleAddNode"
+        @edit-node="handleEditNode"
+        @delete-node="handleDeleteNode"
+    />
 </template>
 
 <script setup lang="ts">
@@ -17,28 +27,117 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { DataSet, Network, type Node, type Edge } from 'vis-network/standalone'
 import TemplatePage from '@/components/Template.vue'
-import KnowledgegraphNodeDrawer from '@/components/KnowledgegraphNodeDrawer.vue'
+import KnowledgeNodeModal from '@/components/KnowledgeNodeModal.vue'
 import { useUserStore } from '@/stores/userStore'
+import KnowledgegraphNodeDrawer from '@/components/KnowledgegraphNodeDrawer.vue'
 
 const userStore = useUserStore()
-
 const route = useRoute()
 const course = ref<string>(route.params.courseId)
+const open = ref(false)
+const knowledgeGraphNodeId = ref('')
+const knowledgeGraphNodeLabel = ref('')
+
+// Network related refs
+const visNetwork = ref<HTMLElement | null>(null)
+let network: Network | null = null
+
+// Modal controls
+const contextMenuOpen = ref(false)
+const selectedNodeData = ref({
+    id: '',
+    label: '',
+    difficulty: '易',
+    importance: '否',
+    group: 0,
+    description: ''
+})
 
 interface CustomNode extends Node {
     difficulty?: string
     importance?: string
     group?: string | number
+    description?: string
 }
 
-const visNetwork = ref<HTMLElement | null>(null)
-let network: Network | null = null
+// 节点操作处理函数
+const handleAddNode = async (parentId: string) => {
+    const nodes = network?.body.data.nodes as DataSet<CustomNode>
+    const edges = network?.body.data.edges as DataSet<Edge>
 
-let open = ref<boolean>(false)
+    // 生成新的节点ID
+    const newNodeId = `point_${nodes.length + 1}`
 
-let knowledgeGraphNodeId = ref<string>('123')
-let knowledgeGraphNodeLabel = ref<string>('123')
+    // 添加新节点
+    const newNode: CustomNode = {
+        id: newNodeId,
+        label: '新知识点',
+        difficulty: '易',
+        importance: '否',
+        group: (nodes.get(parentId) as CustomNode)?.group,
+        description: ''
+    }
 
+    try {
+        await nodes.add(newNode)
+        // 添加与父节点的连接
+        await edges.add({
+            from: parentId,
+            to: newNodeId
+        })
+
+        // 可以在这里添加与后端的通信逻辑
+
+    } catch (error) {
+        console.error('添加节点失败:', error)
+        // 添加错误处理逻辑
+    }
+}
+
+const handleEditNode = async (updatedData: CustomNode) => {
+    const nodes = network?.body.data.nodes as DataSet<CustomNode>
+
+    try {
+        await nodes.update({
+            id: updatedData.id,
+            label: updatedData.label,
+            difficulty: updatedData.difficulty,
+            importance: updatedData.importance,
+            group: updatedData.group,
+            description: updatedData.description
+        })
+
+        // 可以在这里添加与后端的通信逻辑
+        contextMenuOpen.value = false
+
+    } catch (error) {
+        console.error('编辑节点失败:', error)
+        // 添加错误处理逻辑
+    }
+}
+
+const handleDeleteNode = async (nodeId: string) => {
+    const nodes = network?.body.data.nodes as DataSet<CustomNode>
+    const edges = network?.body.data.edges as DataSet<Edge>
+
+    try {
+        // 删除与该节点相关的所有边
+        const connectedEdges = network?.getConnectedEdges(nodeId) || []
+        await edges.remove(connectedEdges)
+
+        // 删除节点
+        await nodes.remove(nodeId)
+
+        // 可以在这里添加与后端的通信逻辑
+        contextMenuOpen.value = false
+
+    } catch (error) {
+        console.error('删除节点失败:', error)
+        // 添加错误处理逻辑
+    }
+}
+
+// Network initialization and event handling
 onMounted(() => {
     if (!visNetwork.value) return
 
@@ -1138,7 +1237,7 @@ onMounted(() => {
         edges: edges
     }
 
-    let options = {
+    const options = {
         nodes: {
             shape: 'dot',
             size: 16
@@ -1159,11 +1258,37 @@ onMounted(() => {
         },
         autoResize: true,
         height: '100%',
-        width: '100%'
+        width: '100%',
+        manipulation: {
+            enabled: false
+        }
     }
 
     network = new Network(visNetwork.value, data, options)
 
+    // 添加右键菜单事件
+    network.on('oncontext', function (properties) {
+        const nodeId = properties.nodes[0]
+        if (nodeId !== undefined) {
+            // 阻止默认的右键菜单
+            properties.event.preventDefault()
+
+            const clickedNode = nodes.get(nodeId) as CustomNode
+            if (clickedNode) {
+                selectedNodeData.value = {
+                    id: nodeId,
+                    label: clickedNode.label as string,
+                    difficulty: clickedNode.difficulty || '易',
+                    importance: clickedNode.importance || '否',
+                    group: clickedNode.group || 0,
+                    description: clickedNode.description || ''
+                }
+                contextMenuOpen.value = true
+            }
+        }
+    })
+
+    // 普通点击事件 - 关闭右键菜单
     network.on('click', function (properties) {
         console.log(properties)
         const nodeId = properties.nodes[0] // 获取点击的节点ID
@@ -1178,10 +1303,33 @@ onMounted(() => {
             }
         }
     })
-    if (userStore)
+
+    // 添加缩放事件监听
+    network.on('zoom', function () {
+        // 可以在这里添加缩放相关的逻辑
+    })
+
+    // 添加拖拽事件监听
+    network.on('dragEnd', function (properties) {
+        if (properties.nodes.length > 0) {
+            // 可以在这里添加节点拖拽后的位置保存逻辑
+            const nodePositions = {}
+            properties.nodes.forEach((nodeId) => {
+                const position = network?.getPosition(nodeId)
+                nodePositions[nodeId] = position
+            })
+            // 可以发送到后端保存位置信息
+        }
+    })
+
+    // 监听窗口大小变化
     window.addEventListener('resize', resizeNetwork)
+
+    // 初始化完成后，适应视图
+    network.fit()
 })
 
+// Cleanup
 onUnmounted(() => {
     window.removeEventListener('resize', resizeNetwork)
     if (network) {
@@ -1190,9 +1338,15 @@ onUnmounted(() => {
     }
 })
 
+// Utility functions
 const resizeNetwork = () => {
     if (network) {
         network.fit()
     }
+}
+
+// 关闭右键菜单
+const handleContextMenuClose = () => {
+    contextMenuOpen.value = false
 }
 </script>

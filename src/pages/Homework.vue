@@ -1,58 +1,108 @@
 <template>
-<TemplatePage>
-<TaskList :projects="projects" :buttons="buttons"></TaskList>
-</TemplatePage>
+    <TemplatePage>
+        <TaskList :projects="projects" :buttons="buttons"></TaskList>
+    </TemplatePage>
 </template>
 
 <script setup lang="ts">
 import TemplatePage from '@/components/Template.vue'
 import TaskList from '@/components/TaskList.vue'
+import { computed } from 'vue'
 
 type Status = '完成' | '未完成' | '暂缓'
 
 interface Project {
-  id: number
-  name: string
-  href: string
-  status: Status
-  createdBy: string
-  dueDate: string
-  dueDateTime: string
+    id: number
+    name: string
+    href: string
+    status: Status
+    course: string     // 添加课程信息
+    createdBy: string
+    dueDate: string
+    dueDateTime: string
+    daysLeft?: number  // 添加剩余天数
 }
 
 interface Button {
-  name: string
-  href: string
+    name: string
+    href: string
 }
 
 const buttons: Button[] = [
-  {
-    name: '查看',
-    href: '#'
-  },
-  {
-    name: '提交',
-    href: '#'
-  }
+    {
+        name: '查看',
+        href: '#'
+    },
+    {
+        name: '提交',
+        href: '#'
+    }
 ]
 
+// 计算剩余天数的函数
+const calculateDaysLeft = (dueDateTime: string): number => {
+    const due = new Date(dueDateTime)
+    const now = new Date()
+    const diffTime = due.getTime() - now.getTime()
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+}
+
 const projects: Project[] = [
-  {
-    id: 1,
-    name: '作业1',
-    href: '#',
-    status: '完成',
-    createdBy: '徐艳丽',
-    dueDate: '2023年3月5日',
-    dueDateTime: '2023-03-05T00:00Z'
-  },{
-    id: 1,
-    name: '物理实验报告',
-    href: '#',
-    status: '未完成',
-    createdBy: '汪渺渺',
-    dueDate: '2023年9月17日',
-    dueDateTime: '2023-09-17T00:00Z'
-  }
+    {
+        id: 1,
+        name: '第三章习题',
+        href: '#',
+        status: '未完成',
+        course: '高等数学',
+        createdBy: '张虹',
+        dueDate: '2024年11月15日',
+        dueDateTime: '2024-11-15T23:59:00Z',
+        daysLeft: 2
+    },
+    {
+        id: 2,
+        name: '实验报告',
+        href: '#',
+        course: '物理实验',
+        status: '未完成',
+        createdBy: '王佳伟',
+        dueDate: '2024年11月18日',
+        dueDateTime: '2024-11-18T23:59:00Z',
+        daysLeft: 5
+    },
+    {
+        id: 3,
+        name: '项目设计',
+        href: '#',
+        course: '程序设计基础',
+        status: '暂缓',
+        createdBy: '李文敏',
+        dueDate: '2024年11月20日',
+        dueDateTime: '2024-11-20T23:59:00Z',
+        daysLeft: 7
+    },
+    {
+        id: 4,
+        name: '期中作业',
+        href: '#',
+        course: '高等数学',
+        status: '完成',
+        createdBy: '张虹',
+        dueDate: '2024年11月10日',
+        dueDateTime: '2024-11-10T23:59:00Z',
+        daysLeft: -3
+    }
 ]
+
+// 可以根据需要添加计算属性或方法
+const sortedProjects = computed(() => {
+    return [...projects].sort((a, b) => {
+        // 未完成的放前面
+        if (a.status === '未完成' && b.status !== '未完成') return -1
+        if (a.status !== '未完成' && b.status === '未完成') return 1
+
+        // 同状态按截止日期排序
+        return new Date(a.dueDateTime).getTime() - new Date(b.dueDateTime).getTime()
+    })
+})
 </script>

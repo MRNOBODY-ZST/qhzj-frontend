@@ -89,8 +89,7 @@
                                                 知识点简介
                                             </dd>
                                             <dt class="mt-1 text-gray-600">
-                                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Atque commodi corporis cum dolore expedita impedit nulla perferendis, porro sequi tempore. Enim, iure laborum minima nostrum obcaecati porro quis rem! Quia.
-                                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid distinctio, dolore dolores dolorum eligendi fuga hic impedit in ipsam nesciunt, nisi praesentium quas repudiandae sit suscipit tenetur vitae. Explicabo, quaerat.
+                                                多天线技术是指在无线通信领域使用多个天线元件发送和接收信号的技术。多天线技术的一种重要形式是MIMO（Multiple Input Multiple Output多输入多输出），它是指在发送端和接收端同时采用多根天线，能成倍提升系统频谱效率的技术。多天线技术在5G通信中有着重要的应用，例如波束形成技术，它可以将无线电波转换为波束，然后将波束传输到每个终端，提高通信质量和效率
                                             </dt>
                                         </div>
                                         <div class="flex pb-8">
