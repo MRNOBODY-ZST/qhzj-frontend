@@ -189,13 +189,15 @@ const formatMessageContent = (content) => {
 
 const handleKeyPress = (e) => {
     if (e.shiftKey && e.key === 'Enter') {
-        e.preventDefault()
-        newMessage.value += '\n'
+      // 按下 Shift + Enter 时，仅插入换行符
+      e.preventDefault();
+      newMessage.value += '\n';
     } else if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault()
-        sendMessage()
+      // 按下 Enter 时发送消息
+      e.preventDefault();
+      sendMessage();
     }
-}
+  };
 
 const sendMessage = () => {
     if (!newMessage.value.trim()) return
