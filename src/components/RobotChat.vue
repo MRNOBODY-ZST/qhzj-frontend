@@ -179,7 +179,7 @@ const createNewChat = (autoReply = true) => {
             messages.value.push(replyMessage)
             chatHistory.value[newChat.id].push(replyMessage) // 保存自动回复
             scrollToBottom()
-        }, 500)
+        }, 100)
     }
 }
 
