@@ -60,13 +60,12 @@
           <div class="mt-6 flow-root">
             <div class="-my-6 divide-y divide-gray-500/10">
               <div class="space-y-2 py-6">
-                <a
+                <RouterLink
                   v-for="item in navigation"
                   :key="item.name"
-                  :href="item.href"
+                  :to="item.href"
                   class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                  >{{ item.name }}</a
-                >
+                  >{{ item.name }}</RouterLink>
               </div>
               <div class="py-6">
                 <RouterLink :to="LoginPage"> </RouterLink>
@@ -185,8 +184,8 @@ import LoginPage from '@/pages/Login.vue'
 
 const navigation = [
   { name: '主页', href: '#' },
-  { name: '介绍', href: '#' },
-  { name: '购买', href: '#' },
+  { name: '介绍', href: '/introduction'},
+  { name: '购买', href: '/purchase' },
   { name: '关于', href: '#' }
 ]
 

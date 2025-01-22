@@ -478,18 +478,24 @@ const navigation = ref([
 ])
 
 const teams = [
-    { id: 1, name: '物理学习小组', href: '#', initial: '物', current: false },
+    { 
+        id: 1,
+        name: '物理学习小组', 
+        href: '/GroupDiscussion/1', 
+        initial: '物', 
+        current: false 
+    },
     {
         id: 2,
         name: '认知科学导论汇报小组',
-        href: '#',
+        href: '/GroupDiscussion/2', 
         initial: '认',
         current: false
     },
     {
         id: 3,
         name: '马克思主义原理实践小组',
-        href: '#',
+        href: '/GroupDiscussion/3', 
         initial: '马',
         current: false
     }
