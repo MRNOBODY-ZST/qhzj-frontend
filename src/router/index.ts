@@ -53,6 +53,16 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/pages/Exam.vue')
   },
   {
+    path: '/findpassword',
+    name: 'findpassword',
+    component: () => import('@/pages/FindPassword.vue')
+  },
+  {
+    path: '/updateexplain',
+    name: 'updateexplain',
+    component: () => import('@/pages/UpdateExplain.vue')
+  },
+  {
     path: '/cloudstorage',
     name: 'cloudstorage',
     component: () => import('@/pages/CloudStorage.vue')
