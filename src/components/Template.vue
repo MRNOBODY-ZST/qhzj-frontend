@@ -389,6 +389,7 @@ import {
     BellIcon,
     CalendarIcon,
     Cog6ToothIcon,
+    UserCircleIcon,
     PencilSquareIcon,
     HomeIcon,
     XMarkIcon,
@@ -461,6 +462,7 @@ const navigation = ref([
     { name: '作业', href: '/homework', icon: PencilSquareIcon, current: false },
     { name: '考试', href: '/exam', icon: BookOpenIcon, current: false },
     { name: '日历', href: '/calendar', icon: CalendarIcon, current: false },
+    { name: '助教', href: '/robot', icon: UserCircleIcon, current: false},
     {
         name: '云盘',
         href: '/cloudstorage',
