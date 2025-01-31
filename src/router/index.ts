@@ -87,23 +87,23 @@ const routes: Array<RouteRecordRaw> = [
     redirect: '/error',
   },
   {
-    path: '/Notification',
-    name: 'Notification',
+    path: '/notification',
+    name: 'notification',
     component: () => import('@/components/Notification.vue')
   },
   {
-    path: '/Purchase',
-    name: 'Purchase',
+    path: '/purchase',
+    name: 'purchase',
     component: () => import('@/pages/Purchase.vue')
   },
   {
-    path: '/Introduction',
-    name: 'Introduction',
+    path: '/introduction',
+    name: 'introduction',
     component: () => import('@/pages/Introduction.vue')
   },
   {
-    path: '/GroupDiscussion/:id',
-    name: 'GroupDiscussion',
+    path: '/groupDiscussion/:id',
+    name: 'groupDiscussion',
     component: () => import('@/components/GroupDiscussion.vue')
   },
 ]
