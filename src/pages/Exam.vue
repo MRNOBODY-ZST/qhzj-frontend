@@ -1,60 +1,119 @@
 <template>
-    <Template>
-      <div class="mt-4 -mb-3">
-        <div class="not-prose relative bg-slate-50 rounded-xl overflow-hidden dark:bg-slate-800/25">
-        <div
-          style="background-position: 10px 10px"
-          class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,#fff,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"
-        ></div>
-        <div class="relative rounded-xl overflow-auto">
-            <div class="max-w-md mx-auto bg-white shadow py-6 px-4">
-              <fieldset>
-                <legend class="text-base font-semibold text-slate-900 dark:text-slate-200">
-                  Payment method
-                </legend>
-                <div class="mt-4 space-y-2">
-                  <label
-                    v-for="method in paymentMethods"
-                    :key="method.id"
-                    :for="method.id"
-                    class="text-slate-700 has-[:checked]:ring-blue-200 has-[:checked]:text-blue-900 has-[:checked]:bg-blue-50 grid grid-cols-[24px_1fr_auto] items-center gap-6 rounded-lg p-4 ring-1 ring-transparent hover:bg-slate-100"
-                  >
-                    <component :is="method.icon" />
-                    {{ method.name }}
-                    <input
-                      :name="method.name"
-                      :id="method.id"
-                      :value="method.value"
-                      type="radio"
-                      class="box-content h-1.5 w-1.5 appearance-none rounded-full border-[5px] border-white bg-white bg-clip-padding outline-none ring-1 ring-gray-950/10 checked:border-blue-500 checked:ring-blue-500"
-                      :checked="method.checked"
-                      @click="blurOnClick"
-                    />
-                  </label>
-                </div>
-              </fieldset>
-            </div>
-          </div>
-        <div
-          class="absolute inset-0 pointer-events-none border border-black/5 rounded-xl dark:border-white/5"
-        ></div>
-      </div>
-    </div>
-  </Template>
+  <TemplatePage>
+      <TaskList :projects="projects" :buttons="buttons"></TaskList>
+  </TemplatePage>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import Template from '@/components/Template.vue'
+import TemplatePage from '@/components/Template.vue'
+import TaskList from '@/components/TaskList.vue'
+import { computed } from 'vue'
 
-const paymentMethods = ref([
-  { id: 'google', name: 'Google Pay', value: 'google', icon: 'GooglePayIcon', checked: true },
-  { id: 'apple', name: 'Apple Pay', value: 'apple', icon: 'ApplePayIcon', checked: false },
-  { id: 'credit-card', name: 'Credit Card', value: 'credit-card', icon: 'CreditCardIcon', checked: false },
-])
+type Status = '完成' | '未完成' | '暂缓'
 
-const blurOnClick = (event: Event) => {
-  const target = event.target as HTMLElement
-  target.blur()
+interface Project {
+  id: number
+  name: string
+  href: string
+  status: Status
+  course: string     // 添加课程信息
+  createdBy: string
+  dueDate: string
+  dueDateTime: string
+  daysLeft?: number  // 添加剩余天数
 }
+
+interface Button {
+  name: string
+  href: string
+}
+
+const buttons: Button[] = [
+  {
+      name: '查看',
+      href: '#'
+  },
+  {
+      name: '提交',
+      href: '#'
+  }
+]
+
+// 计算剩余天数的函数
+const calculateDaysLeft = (dueDateTime: string): number => {
+  const due = new Date(dueDateTime)
+  const now = new Date()
+  const diffTime = due.getTime() - now.getTime()
+  return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+}
+
+const projects: Project[] = [
+  {
+      id: 1,
+      name: '期末测试',
+      href: '#',
+      status: '未完成',
+      course: '高等数学',
+      createdBy: '杨华',
+      dueDate: '2025年3月15日',
+      dueDateTime: '2025-3-15T23:59:00Z',
+      daysLeft: 2
+  },
+  {
+      id: 2,
+      name: '第三章测试',
+      href: '#',
+      course: '物理实验',
+      status: '未完成',
+      createdBy: '王佳伟',
+      dueDate: '2025年11月18日',
+      dueDateTime: '2025-11-18T23:59:00Z',
+      daysLeft: 5
+  },
+  {
+      id: 3,
+      name: '期中考试',
+      href: '#',
+      course: '程序设计基础',
+      status: '暂缓',
+      createdBy: '徐艳丽',
+      dueDate: '2025年11月20日',
+      dueDateTime: '2025-11-20T23:59:00Z',
+      daysLeft: 7
+  },
+  {
+      id: 4,
+      name: '第二章测试',
+      href: '#',
+      course: '高等数学',
+      status: '完成',
+      createdBy: '杨华',
+      dueDate: '2024年11月10日',
+      dueDateTime: '2024-11-10T23:59:00Z',
+      daysLeft: -3
+  },
+  {
+      id: 4,
+      name:'第一章测试',
+      href: '#',
+      course: '高等数学',
+      status: '完成',
+      createdBy: '杨华',
+      dueDate: '2024年11月10日',
+      dueDateTime: '2024-11-10T23:59:00Z',
+      daysLeft: -3
+  }
+]
+
+// 可以根据需要添加计算属性或方法
+const sortedProjects = computed(() => {
+  return [...projects].sort((a, b) => {
+      // 未完成的放前面
+      if (a.status === '未完成' && b.status !== '未完成') return -1
+      if (a.status !== '未完成' && b.status === '未完成') return 1
+
+      // 同状态按截止日期排序
+      return new Date(a.dueDateTime).getTime() - new Date(b.dueDateTime).getTime()
+  })
+})
 </script>
