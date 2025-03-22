@@ -1,13 +1,85 @@
 <template>
-    <TemplatePage>
-        <TaskList :projects="projects" :buttons="buttons"></TaskList>
-    </TemplatePage>
+    <Template>
+        <div class="p-5">
+            <div class="flex items-center mb-8 -mt-10">
+                <span class="text-xl font-bold">作业中心</span>
+                <div class="flex items-center ml-auto space-x-4">
+                    <div class="flex space-x-2">
+                        <button
+                            v-for="tab in tabs"
+                            :key="tab"
+                            :class="[
+                                'px-3 py-1 border border-gray-300 rounded-md',
+                                {
+                                    'bg-blue-400 text-white': activeTab === tab,
+                                    'hover:bg-gray-100': activeTab !== tab
+                                }
+                            ]"
+                            @click="setActiveTab(tab)"
+                        >
+                            {{ tab }}
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input
+                            class="w-40 h-9 pl-10 pr-3 rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none"
+                            placeholder="查询作业"
+                        />
+                        <MagnifyingGlassIcon
+                            class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
+                            aria-hidden="true"
+                        />
+                    </div>
+                </div>
+            </div>
+            <TaskList :projects="projects" :buttons="buttons" class="mt-6" />
+            <div class="flex justify-center mt-5 space-x-3">
+                <button
+                    :disabled="currentPage === 1"
+                    @click="goToPage(currentPage - 1)"
+                    class="px-3 py-1 rounded-md text-gray-500 bg-white hover:bg-gray-200 disabled:cursor-not-allowed transition-colors duration-300"
+                >
+                    &lt;
+                </button>
+                <button
+                    v-for="page in pages"
+                    :key="page"
+                    :class="[
+                        'px-4 py-2 rounded-md transition-colors duration-300',
+                        {
+                            'bg-blue-100 text-blue-600': currentPage === page,
+                            'text-gray-500 hover:bg-gray-200':
+                                currentPage !== page
+                        }
+                    ]"
+                    @click="goToPage(page)"
+                >
+                    {{ page }}
+                </button>
+                <button
+                    :disabled="currentPage === totalPages"
+                    @click="goToPage(currentPage + 1)"
+                    class="px-3 py-1 rounded-md text-gray-500 bg-white hover:bg-gray-200 disabled:cursor-not-allowed transition-colors duration-300"
+                >
+                    &gt;
+                </button>
+            </div>
+        </div>
+    </Template>
 </template>
 
 <script setup lang="ts">
-import TemplatePage from '@/components/Template.vue'
+import { ref, computed } from 'vue'
+import Template from '@/components/Template.vue'
 import TaskList from '@/components/TaskList.vue'
-import { computed } from 'vue'
+import { MagnifyingGlassIcon } from '@heroicons/vue/24/outline'
+
+const tabs = ref<string[]>(['全部', '未完成', '暂缓', '完成'])
+const activeTab = ref<string>('全部')
+
+const setActiveTab = (tab: string) => {
+    activeTab.value = tab
+}
 
 type Status = '完成' | '未完成' | '暂缓'
 
@@ -16,11 +88,11 @@ interface Project {
     name: string
     href: string
     status: Status
-    course: string     // 添加课程信息
+    course: string
     createdBy: string
     dueDate: string
     dueDateTime: string
-    daysLeft?: number  // 添加剩余天数
+    daysLeft?: number
 }
 
 interface Button {
@@ -29,22 +101,14 @@ interface Button {
 }
 
 const buttons: Button[] = [
-    {
-        name: '查看',
-        href: '#'
-    },
-    {
-        name: '提交',
-        href: '#'
-    }
+    { name: '查看', href: '#' },
+    { name: '提交', href: '#' }
 ]
 
-// 计算剩余天数的函数
 const calculateDaysLeft = (dueDateTime: string): number => {
     const due = new Date(dueDateTime)
     const now = new Date()
-    const diffTime = due.getTime() - now.getTime()
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+    return Math.ceil((due.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
 }
 
 const projects: Project[] = [
@@ -94,15 +158,36 @@ const projects: Project[] = [
     }
 ]
 
-// 可以根据需要添加计算属性或方法
 const sortedProjects = computed(() => {
     return [...projects].sort((a, b) => {
-        // 未完成的放前面
         if (a.status === '未完成' && b.status !== '未完成') return -1
         if (a.status !== '未完成' && b.status === '未完成') return 1
-
-        // 同状态按截止日期排序
-        return new Date(a.dueDateTime).getTime() - new Date(b.dueDateTime).getTime()
+        return (
+            new Date(a.dueDateTime).getTime() -
+            new Date(b.dueDateTime).getTime()
+        )
     })
 })
+
+const currentPage = ref(1)
+const totalPages = ref(5)
+
+const pages = computed(() => {
+    const total = totalPages.value
+    const startPage = Math.max(1, currentPage.value - 2)
+    const endPage = Math.min(total, currentPage.value + 2)
+
+    const pageNumbers = []
+    for (let i = startPage; i <= endPage; i++) {
+        pageNumbers.push(i)
+    }
+
+    return pageNumbers
+})
+
+const goToPage = (page: number) => {
+    if (page >= 1 && page <= totalPages.value) {
+        currentPage.value = page
+    }
+}
 </script>

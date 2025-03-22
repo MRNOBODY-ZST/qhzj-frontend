@@ -1,60 +1,193 @@
 <template>
     <Template>
-      <div class="mt-4 -mb-3">
-        <div class="not-prose relative bg-slate-50 rounded-xl overflow-hidden dark:bg-slate-800/25">
-        <div
-          style="background-position: 10px 10px"
-          class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,#fff,rgba(255,255,255,0.6))] dark:bg-grid-slate-700/25 dark:[mask-image:linear-gradient(0deg,rgba(255,255,255,0.1),rgba(255,255,255,0.5))]"
-        ></div>
-        <div class="relative rounded-xl overflow-auto">
-            <div class="max-w-md mx-auto bg-white shadow py-6 px-4">
-              <fieldset>
-                <legend class="text-base font-semibold text-slate-900 dark:text-slate-200">
-                  Payment method
-                </legend>
-                <div class="mt-4 space-y-2">
-                  <label
-                    v-for="method in paymentMethods"
-                    :key="method.id"
-                    :for="method.id"
-                    class="text-slate-700 has-[:checked]:ring-blue-200 has-[:checked]:text-blue-900 has-[:checked]:bg-blue-50 grid grid-cols-[24px_1fr_auto] items-center gap-6 rounded-lg p-4 ring-1 ring-transparent hover:bg-slate-100"
-                  >
-                    <component :is="method.icon" />
-                    {{ method.name }}
-                    <input
-                      :name="method.name"
-                      :id="method.id"
-                      :value="method.value"
-                      type="radio"
-                      class="box-content h-1.5 w-1.5 appearance-none rounded-full border-[5px] border-white bg-white bg-clip-padding outline-none ring-1 ring-gray-950/10 checked:border-blue-500 checked:ring-blue-500"
-                      :checked="method.checked"
-                      @click="blurOnClick"
-                    />
-                  </label>
+        <div class="p-5">
+            <div class="flex items-center mb-8 -mt-10">
+                <span class="text-xl font-bold">考试中心</span>
+                <div class="flex items-center ml-auto space-x-4">
+                    <div class="flex space-x-2">
+                        <button
+                            v-for="tab in tabs"
+                            :key="tab"
+                            :class="[
+                                'px-3 py-1 border border-gray-300 rounded-md',
+                                {
+                                    'bg-blue-400 text-white': activeTab === tab,
+                                    'hover:bg-gray-100': activeTab !== tab
+                                }
+                            ]"
+                            @click="setActiveTab(tab)"
+                        >
+                            {{ tab }}
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input
+                            class="w-40 h-9 pl-10 pr-3 rounded-md border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none"
+                            placeholder="查询考试"
+                        />
+                        <MagnifyingGlassIcon
+                            class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
+                            aria-hidden="true"
+                        />
+                    </div>
                 </div>
-              </fieldset>
             </div>
-          </div>
-        <div
-          class="absolute inset-0 pointer-events-none border border-black/5 rounded-xl dark:border-white/5"
-        ></div>
-      </div>
-    </div>
-  </Template>
+            <TaskList :projects="projects" :buttons="buttons" class="mt-6" />
+            <div class="flex justify-center mt-5 space-x-3">
+                <button
+                    :disabled="currentPage === 1"
+                    @click="goToPage(currentPage - 1)"
+                    class="px-3 py-1 rounded-md text-gray-500 bg-white hover:bg-gray-200 disabled:cursor-not-allowed transition-colors duration-300"
+                >
+                    &lt;
+                </button>
+                <button
+                    v-for="page in pages"
+                    :key="page"
+                    :class="[
+                        'px-4 py-2 rounded-md transition-colors duration-300',
+                        {
+                            'bg-blue-100 text-blue-600': currentPage === page,
+                            'text-gray-500 hover:bg-gray-200':
+                                currentPage !== page
+                        }
+                    ]"
+                    @click="goToPage(page)"
+                >
+                    {{ page }}
+                </button>
+                <button
+                    :disabled="currentPage === totalPages"
+                    @click="goToPage(currentPage + 1)"
+                    class="px-3 py-1 rounded-md text-gray-500 bg-white hover:bg-gray-200 disabled:cursor-not-allowed transition-colors duration-300"
+                >
+                    &gt;
+                </button>
+            </div>
+        </div>
+    </Template>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Template from '@/components/Template.vue'
+import TaskList from '@/components/TaskList.vue'
+import { MagnifyingGlassIcon } from '@heroicons/vue/24/outline'
 
-const paymentMethods = ref([
-  { id: 'google', name: 'Google Pay', value: 'google', icon: 'GooglePayIcon', checked: true },
-  { id: 'apple', name: 'Apple Pay', value: 'apple', icon: 'ApplePayIcon', checked: false },
-  { id: 'credit-card', name: 'Credit Card', value: 'credit-card', icon: 'CreditCardIcon', checked: false },
-])
+const tabs = ref<string[]>(['全部', '未完成', '暂缓', '完成'])
+const activeTab = ref<string>('全部')
 
-const blurOnClick = (event: Event) => {
-  const target = event.target as HTMLElement
-  target.blur()
+const setActiveTab = (tab: string) => {
+    activeTab.value = tab
+}
+
+type Status = '完成' | '未完成' | '暂缓'
+
+interface Project {
+    id: number
+    name: string
+    href: string
+    status: Status
+    course: string
+    createdBy: string
+    dueDate: string
+    dueDateTime: string
+    daysLeft?: number
+}
+
+interface Button {
+    name: string
+    href: string
+}
+
+const buttons: Button[] = [
+    { name: '查看', href: '#' },
+    { name: '提交', href: '#' }
+]
+
+const calculateDaysLeft = (dueDateTime: string): number => {
+    const due = new Date(dueDateTime)
+    const now = new Date()
+    return Math.ceil((due.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+}
+
+const projects: Project[] = [
+    {
+        id: 1,
+        name: '第三章习题',
+        href: '#',
+        status: '未完成',
+        course: '高等数学',
+        createdBy: '张虹',
+        dueDate: '2024年11月15日',
+        dueDateTime: '2024-11-15T23:59:00Z',
+        daysLeft: 2
+    },
+    {
+        id: 2,
+        name: '实验报告',
+        href: '#',
+        course: '物理实验',
+        status: '未完成',
+        createdBy: '王佳伟',
+        dueDate: '2024年11月18日',
+        dueDateTime: '2024-11-18T23:59:00Z',
+        daysLeft: 5
+    },
+    {
+        id: 3,
+        name: '项目设计',
+        href: '#',
+        course: '程序设计基础',
+        status: '暂缓',
+        createdBy: '李文敏',
+        dueDate: '2024年11月20日',
+        dueDateTime: '2024-11-20T23:59:00Z',
+        daysLeft: 7
+    },
+    {
+        id: 4,
+        name: '期中作业',
+        href: '#',
+        course: '高等数学',
+        status: '完成',
+        createdBy: '张虹',
+        dueDate: '2024年11月10日',
+        dueDateTime: '2024-11-10T23:59:00Z',
+        daysLeft: -3
+    }
+]
+
+const sortedProjects = computed(() => {
+    return [...projects].sort((a, b) => {
+        if (a.status === '未完成' && b.status !== '未完成') return -1
+        if (a.status !== '未完成' && b.status === '未完成') return 1
+        return (
+            new Date(a.dueDateTime).getTime() -
+            new Date(b.dueDateTime).getTime()
+        )
+    })
+})
+
+const currentPage = ref(1)
+const totalPages = ref(5)
+
+const pages = computed(() => {
+    const total = totalPages.value
+    const startPage = Math.max(1, currentPage.value - 2)
+    const endPage = Math.min(total, currentPage.value + 2)
+
+    const pageNumbers = []
+    for (let i = startPage; i <= endPage; i++) {
+        pageNumbers.push(i)
+    }
+
+    return pageNumbers
+})
+
+const goToPage = (page: number) => {
+    if (page >= 1 && page <= totalPages.value) {
+        currentPage.value = page
+    }
 }
 </script>

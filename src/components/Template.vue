@@ -110,7 +110,13 @@
                                             <div
                                                 class="text-xs font-semibold leading-6 text-gray-400"
                                             >
-                                                我的小组
+                                                <a
+                                                    href="/groupDiscussion/1"
+                                                    :class="[
+                                                        'hover:hover:text-blue-600'
+                                                    ]"
+                                                    >我的小组 ></a
+                                                >
                                             </div>
                                             <ul
                                                 role="list"
@@ -215,7 +221,11 @@
                             <div
                                 class="text-xs font-semibold leading-6 text-gray-400"
                             >
-                                我的小组
+                                <a
+                                    href="/groupDiscussion/1"
+                                    :class="['hover:hover:text-blue-600']"
+                                    >我的小组 ></a
+                                >
                             </div>
                             <ul role="list" class="-mx-2 mt-2 space-y-1">
                                 <li v-for="team in teams" :key="team.name">
@@ -444,25 +454,13 @@ const fetchUserPict = async (etag: string) => {
     }
 }
 
-onMounted(async () => {
-    const userData = await fetchUser()
-    if (userData) {
-        username.value = userData.username || '用户名'
-    }
-    userStore.setRole(userData.role);
-    const userPictureUrl = await fetchUserPict(userData.userpict)
-    if (userPictureUrl) {
-        avata.value = userPictureUrl
-    }
-})
-
 const navigation = ref([
     { name: '主页', href: '/home', icon: HomeIcon, current: true },
     { name: '课程', href: '/course', icon: TableCellsIcon, current: false },
     { name: '作业', href: '/homework', icon: PencilSquareIcon, current: false },
     { name: '考试', href: '/exam', icon: BookOpenIcon, current: false },
     { name: '日历', href: '/calendar', icon: CalendarIcon, current: false },
-    { name: '助教', href: '/robot', icon: UserCircleIcon, current: false},
+    { name: '助教', href: '/robot', icon: UserCircleIcon, current: false },
     {
         name: '云盘',
         href: '/cloudstorage',
@@ -477,29 +475,51 @@ const navigation = ref([
     }
 ])
 
-const teams = [
-    { 
-        id: 1,
-        name: '物理学习小组', 
-        href: '/GroupDiscussion/1', 
-        initial: '物', 
-        current: false 
-    },
-    {
-        id: 2,
-        name: '认知科学导论汇报小组',
-        href: '/GroupDiscussion/2', 
-        initial: '认',
-        current: false
-    },
-    {
-        id: 3,
-        name: '马克思主义原理实践小组',
-        href: '/GroupDiscussion/3', 
-        initial: '马',
-        current: false
+// 定义“我的小组”列表数据结构
+interface GroupDiscussionList {
+    id: number
+    name: string
+    href: string
+    initial: string
+    current: boolean
+}
+
+const teams = ref<GroupDiscussionList[]>([])
+
+const fetchGroupDiscussionList = async (): Promise<GroupDiscussionList[]> => {
+    try {
+        const response = await axios.post<GroupDiscussionList[]>(
+            'http://10.10.142.226/api/groupdiscussion'
+        )
+        return response.data.slice(0, 3) // 只获取前三个小组
+    } catch (error) {
+        console.error('Error fetching group discussions list:', error)
+        throw error
     }
-]
+}
+
+onMounted(async () => {
+    try {
+        const userData = await fetchUser()
+        if (userData) {
+            username.value = userData.username || '用户名'
+            userStore.setRole(userData.role)
+        }
+
+        if (userData?.userpict) {
+            const userPictureUrl = await fetchUserPict(userData.userpict)
+            if (userPictureUrl) {
+                avata.value = userPictureUrl
+            }
+        }
+
+        // 获取小组讨论列表数据
+        const groupData = await fetchGroupDiscussionList()
+        teams.value = groupData
+    } catch (error) {
+        console.error('Error loading data:', error)
+    }
+})
 
 const userNavigation = [
     { name: '个人资料', href: '#' },

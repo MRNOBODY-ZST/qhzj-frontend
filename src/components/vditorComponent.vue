@@ -16,7 +16,7 @@
         if (editor.value) {
           vditor = new Vditor(editor.value, {
             cache: {  
-             id: 'vditor' 
+            id: 'vditor' 
             },  
             width: 810,
             height: 240,

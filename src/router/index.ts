@@ -102,9 +102,14 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/pages/Introduction.vue')
   },
   {
-    path: '/groupDiscussion/:id',
-    name: 'groupDiscussion',
-    component: () => import('@/components/GroupDiscussion.vue')
+    path: '/groupdiscussion/:id',
+    name: 'groupdiscussion',
+    component: () => import('@/pages/GroupDiscussion.vue')
+  },
+  {
+    path: '/createGroupDiscussion',
+    name: 'createGroupDiscussion',
+    component: () => import('@/pages/groupDiscussionCreatePage.vue')
   },
 ]
 

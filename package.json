@@ -16,13 +16,15 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
     "@headlessui/vue": "^1.7.23",
-    "@heroicons/vue": "^2.1.5",
+    "@heroicons/vue": "^2.2.0",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/typography": "^0.5.15",
     "animate.css": "^4.1.1",
     "axios": "^1.7.7",
     "echarts": "^5.5.1",
+    "element-plus": "^2.9.7",
     "events": "^3.3.0",
     "lucide-vue-next": "^0.439.0",
     "material-icon-theme": "^5.11.1",
