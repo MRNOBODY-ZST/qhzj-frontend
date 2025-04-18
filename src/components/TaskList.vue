@@ -11,7 +11,7 @@
           <p
             :class="[
               statuses[project.status],
-              'mt-0.5 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium ring-1 ring-inset'
+              'mt-0.5 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium '
             ]"
           >
             {{ project.status }}

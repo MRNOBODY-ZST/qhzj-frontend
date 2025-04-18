@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 export const useUserStore = defineStore('user', () => {
     const token = ref<string | null>(localStorage.getItem('userToken'))
     const role = ref<string | null>(localStorage.getItem('userRole'))
+    const userId = ref<string | null>(localStorage.getItem('userId'));
 
     function setRole(newRole: string) {
         role.value = newRole
@@ -25,6 +26,16 @@ export const useUserStore = defineStore('user', () => {
         localStorage.removeItem('userToken')
     }
 
+    function setUserId(newUserId: string) {
+        userId.value = newUserId;
+        localStorage.setItem('userId', newUserId); 
+    }
+
+    function clearUserId() {
+        userId.value = null;
+        localStorage.removeItem('userId'); 
+    }
+
     const isLoggedIn = computed(() => !!token.value)
 
     return {
@@ -34,6 +45,9 @@ export const useUserStore = defineStore('user', () => {
         role,
         setRole,
         clearRoll,
+        userId, 
+        setUserId, 
+        clearUserId, 
         isLoggedIn
     }
 })
