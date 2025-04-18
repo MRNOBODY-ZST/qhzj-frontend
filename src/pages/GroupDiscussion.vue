@@ -2,29 +2,16 @@
     <TemplatePage>
         <div class="flex h-[87vh] mt-[-34px] ml-[-26px] font-sans border">
             <!-- 左侧小组群列表 -->
-            <div
-                class="w-1/4 bg-gray-100 border-r border-gray-200 overflow-y-auto shadow-sm"
-            >
-                <div
-                    v-for="(group, index) in groupList"
-                    :key="group.id"
-                    :class="[
-                        'flex items-center p-3 border-b border-gray-200 cursor-pointer transition-colors duration-200',
-                        {
-                            'bg-blue-50': activeGroup === index,
-                            'hover:bg-gray-50': activeGroup !== index
-                        }
-                    ]"
-                    @click="selectGroup(index)"
-                >
-                    <div
-                        class="w-10 h-10 rounded-full overflow-hidden mr-3 shadow-md"
-                    >
-                        <img
-                            class="w-full h-full object-cover"
-                            :src="group.avatar"
-                            alt="avatar"
-                        />
+            <div class="w-1/4 bg-gray-100 border-r border-gray-200 overflow-y-auto shadow-sm">
+                <div v-for="(group, index) in groupList" :key="group.id" :class="[
+                    'flex items-center p-3 border-b border-gray-200 cursor-pointer transition-colors duration-200',
+                    {
+                        'bg-blue-50': activeGroup === index,
+                        'hover:bg-gray-50': activeGroup !== index
+                    }
+                ]" @click="selectGroup(index)">
+                    <div class="w-10 h-10 rounded-full overflow-hidden mr-3 shadow-md">
+                        <img class="w-full h-full object-cover" :src="group.avatar" alt="avatar" />
                     </div>
                     <div class="flex-1">
                         <div class="font-medium text-gray-900">
@@ -38,89 +25,53 @@
             </div>
             <!-- 右侧聊天页面 -->
             <div class="flex-1 flex flex-col">
-                <div
-                    class="p-4 bg-gray-50 border-b border-gray-200 font-medium text-gray-900 shadow-sm"
-                >
+                <div class="p-4 bg-gray-50 border-b border-gray-200 font-medium text-gray-900 shadow-sm">
                     {{
                         activeGroup !== null
-                            ? groupList[activeGroup].name
-                            : '请选择一个小组群'
+                        ? groupList[activeGroup].name
+                        : '请选择一个小组群'
                     }}
                 </div>
                 <div class="flex-1 p-4 overflow-y-auto bg-white">
-                    <div
-                        v-for="(message, index) in activeGroup !== null
-                            ? groupList[activeGroup].messages
-                            : []"
-                        :key="index"
-                        :class="[
-                            'flex items-start mb-4',
-                            message.sender === 'me'
-                                ? 'justify-end'
-                                : 'justify-start'
-                        ]"
-                    >
-                        <div
-                            v-if="message.sender === 'other'"
-                            class="w-8 h-8 rounded-full overflow-hidden mr-3 shadow-md"
-                        >
-                            <img
-                                class="w-full h-full object-cover"
-                                :src="message.avatar"
-                                alt="avatar"
-                            />
+                    <div v-for="(message, index) in activeGroup !== null
+                        ? groupList[activeGroup].messages
+                        : []" :key="index" :class="[
+        'flex items-start mb-4',
+        message.sender === 'me'
+            ? 'justify-end'
+            : 'justify-start'
+    ]">
+                        <div v-if="message.sender === 'other'" class="w-8 h-8 rounded-full overflow-hidden mr-3 shadow-md">
+                            <img class="w-full h-full object-cover" :src="message.avatar" alt="avatar" />
                         </div>
                         <div class="flex flex-col max-w-sm">
-                            <div
-                                v-if="message.sender === 'other'"
-                                class="flex items-center mb-1"
-                            >
-                                <span
-                                    class="text-xs font-medium text-gray-700 mr-2"
-                                    >{{ message.nickname }}</span
-                                >
+                            <div v-if="message.sender === 'other'" class="flex items-center mb-1">
+                                <span class="text-xs font-medium text-gray-700 mr-2">{{ message.nickname }}</span>
                                 <span class="text-xs text-gray-500">{{
                                     message.time
                                 }}</span>
                             </div>
-                            <div
-                                :class="[
-                                    'p-2 rounded-lg shadow-sm transition-colors duration-200 text-sm',
-                                    message.sender === 'me'
-                                        ? 'bg-blue-500/90 text-white'
-                                        : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
-                                ]"
-                            >
+                            <div :class="[
+                                        'p-2 rounded-lg shadow-sm transition-colors duration-200 text-sm',
+                                        message.sender === 'me'
+                                            ? 'bg-blue-500/90 text-white'
+                                            : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
+                                    ]">
                                 {{ message.text }}
                             </div>
                         </div>
-                        <div
-                            v-if="message.sender === 'me'"
-                            class="w-8 h-8 rounded-full overflow-hidden ml-3 shadow-md"
-                        >
-                            <img
-                                class="w-full h-full object-cover"
-                                :src="myAvatar"
-                                alt="avatar"
-                            />
+                        <div v-if="message.sender === 'me'" class="w-8 h-8 rounded-full overflow-hidden ml-3 shadow-md">
+                            <img class="w-full h-full object-cover" :src="myAvatar" alt="avatar" />
                         </div>
                     </div>
                 </div>
                 <!-- 发送消息 -->
-                <div
-                    class="flex p-3 border-t border-gray-200 bg-gray-50 shadow-sm"
-                >
-                    <input
-                        v-model="newMessage"
-                        type="text"
-                        placeholder="输入消息"
+                <div class="flex p-3 border-t border-gray-200 bg-gray-50 shadow-sm">
+                    <input v-model="newMessage" type="text" placeholder="输入消息"
                         class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow duration-200 focus:shadow-md"
-                        @keyup.enter="sendMessage"
-                    />
-                    <button
-                        @click="sendMessage"
-                        class="ml-3 px-4 py-3 bg-blue-500/100 text-white font-semibold rounded-lg hover:bg-blue-600/90 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200 shadow-md hover:shadow-lg"
-                    >
+                        @keyup.enter="sendMessage" />
+                    <button @click="sendMessage"
+                        class="ml-3 px-4 py-3 bg-blue-500/100 text-white font-semibold rounded-lg hover:bg-blue-600/90 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200 shadow-md hover:shadow-lg">
                         发送
                     </button>
                 </div>
