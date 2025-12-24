@@ -31,7 +31,7 @@
     "vditor": "^3.10.7",
     "vis-network": "^9.1.9",
     "vue": "^3.4.29",
-    "vue-router": "^4.3.3"
+    "vue-router": "^4.6.4"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.8.0",
